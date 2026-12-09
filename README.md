@@ -1,0 +1,129 @@
+# ContextComm AI
+
+**AI simulation for context-sensitive communication in healthcare and life sciences.**
+面向医疗与生命科学的情境化沟通 AI 模拟训练平台。
+
+Learners practise difficult professional conversations with AI-simulated patients, family members, interpreters and
+healthcare professionals. A separate AI assessor then scores the transcript against a behavioural rubric. Every score
+cites the learner's own words, and the server checks that each quote really appears in the transcript.
+
+> Research prototype. All cases, people and products are fictional. It does not give medical advice, and its AI
+> feedback has not yet been validated against expert raters.
+
+## What makes it different
+
+| | |
+|---|---|
+| **Interpreter-mediated consultations** | A three-party room with a professional AI interpreter (Cantonese / Putonghua ↔ English) who interprets in the first person, asks to segment long turns, and can be briefed before the consultation. |
+| **Context dials** | The same scenario can be run with a different language, health literacy, time pressure, setting (Hong Kong / UK) or family presence. |
+| **Verifiable feedback** | Scores on 4-point behavioural anchors, each with exact quotes from the learner. Quotes are checked on the server; unverifiable quotes are labelled. |
+| **Pharma framework** | MSL scientific exchange is scored on accuracy, evidence interpretation, fair balance and off-label handling, with a compliance review against approved (fictional) sources. |
+| **Two AI providers** | Anthropic Claude or OpenAI, chosen with one environment variable. With no key, a scripted demo mode keeps the whole product usable. |
+| **Privacy by design** | No accounts and no server database. Sessions are stored in the learner's browser only and can be exported or deleted. |
+
+## Scenarios
+
+| Scenario | Pathway | Frameworks |
+|---|---|---|
+| Starting an anticoagulant through an interpreter | Interpreter-mediated communication | Interpreter briefing, teach-back, Calgary–Cambridge |
+| Shared decision-making: intensifying diabetes treatment | Shared decision-making | Three-talk model, ICE, teach-back |
+| Breaking bad news to a family member | Serious news | SPIKES, NURSE |
+| MSL scientific exchange with a sceptical cardiologist | Pharma & life sciences | Fair balance, IFPMA / HKAPI / ABPI principles |
+
+Each scenario is a typed blueprint in `src/lib/scenarios/` with roles, dials, phases, hidden information, safety
+boundaries and a rubric. To add one, copy an existing file, edit it, and add it to `SCENARIOS` in
+`src/lib/scenarios/index.ts`. The unit tests check that every blueprint is internally consistent.
+
+## Architecture
+
+```
+Browser (Next.js client)                     Server (Next.js route handlers)
+───────────────────────                      ──────────────────────────────
+Briefing + context dials                     POST /api/turn    → simulation characters
+Simulation room (text, voice, read-aloud)    POST /api/assess  → separate rubric assessor
+Feedback report, progress (localStorage)     GET  /api/health  → provider and mode
+                                                  │
+                                    zod validation, rate limits, access code
+                                                  │
+                              LLM provider: Anthropic | OpenAI | scripted mock
+                              (structured JSON output validated by zod schemas)
+                                                  │
+                              post-processing: cast filter, quote verification,
+                              score clamping, rubric ordering
+```
+
+- **Simulation and assessment are separate calls.** Characters never grade; the assessor only sees the saved transcript.
+- **Structured output.** Both providers return JSON validated against zod schemas (`src/lib/schemas.ts`).
+- **Claude:** `claude-opus-5-5` by default, low effort for conversation turns, high effort for assessment, prompt caching
+  on the system prompt, optional server-side model fallback.
+- **Voice:** the browser's Web Speech API for dictation (Chrome, Edge, Safari) and read-aloud. No audio is sent to the server.
+
+## Run locally
+
+Requires Node.js 20.9 or later.
+
+```bash
+npm install
+cp .env.example .env.local   # add an API key, or leave empty for demo mode
+npm run dev                  # http://localhost:3000
+```
+
+Checks:
+
+```bash
+npm run lint && npm run typecheck && npm test && npm run build
+```
+
+## Deploy
+
+### Vercel (simplest)
+
+1. Import this repository at vercel.com/new.
+2. Under **Environment Variables** add `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY`), and preferably `DEMO_ACCESS_CODE`.
+3. Deploy. Check `https://<your-app>/api/health`: it should report your provider, not `mock`.
+
+The assessment call can take up to about a minute, so a plan that allows function durations of 60–120 seconds is
+recommended.
+
+### Docker (any server or cloud)
+
+```bash
+docker build -t contextcomm .
+docker run -p 3000:3000 -e ANTHROPIC_API_KEY=... -e DEMO_ACCESS_CODE=... contextcomm
+```
+
+### Environment variables
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `LLM_PROVIDER` | `anthropic`, `openai` or `mock` | auto-detect from keys |
+| `ANTHROPIC_API_KEY` / `ANTHROPIC_MODEL` | Claude key and model | — / `claude-opus-5-5` |
+| `ANTHROPIC_FALLBACKS` | server-side fallback when the model is overloaded (`on`/`off`) | `on` |
+| `OPENAI_API_KEY` / `OPENAI_MODEL` | OpenAI key and model | — / `gpt-6.2-sol` |
+| `DEMO_ACCESS_CODE` | visitors must enter this code before AI calls | none |
+| `RATE_TURNS_PER_10MIN` / `RATE_ASSESS_PER_10MIN` | per-IP limits | 40 / 6 |
+| `DAILY_AI_CALL_LIMIT` | global daily cap on AI calls | 1000 |
+
+Rate limits are kept in memory per server instance. They are a safeguard for a demo, not a billing control; also set a
+spending limit with your AI provider.
+
+## Limitations
+
+- AI scores are not yet calibrated against trained expert raters; use them for practice, not formal assessment.
+- Speech recognition quality varies by browser and accent, which may disadvantage some speakers.
+- The demo mode uses keyword rules and only shows the interface; it is not an assessment.
+- Conversation text is sent to the configured AI provider.
+
+## Research agenda
+
+See `/research` in the app: design of context-sensitive simulation, validity of AI assessment, learning and transfer,
+fairness across languages and accents, and AI compliance review in pharmaceutical communication.
+
+---
+
+### 中文说明
+
+- **本地运行：** `npm install`，复制 `.env.example` 为 `.env.local` 并填入 API Key（不填则为演示模式），`npm run dev`。
+- **部署：** 推荐 Vercel，在环境变量里填 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`，公开演示时建议设置 `DEMO_ACCESS_CODE`，并在 AI 服务商处设置消费上限。
+- **切换模型：** 设置 `LLM_PROVIDER=anthropic` 或 `openai`。
+- **新增场景：** 在 `src/lib/scenarios/` 复制一个蓝图文件修改，并加入 `index.ts` 的 `SCENARIOS`。
