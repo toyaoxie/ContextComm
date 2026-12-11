@@ -1,6 +1,6 @@
 # ContextComm AI
 
-**AI simulation for context-sensitive communication in healthcare and life sciences.**
+**Context-sensitive simulation, assessment and training for professional communication in healthcare and life sciences.**
 面向医疗与生命科学的情境化沟通 AI 模拟训练平台。
 
 Learners practise difficult professional conversations with AI-simulated patients, family members, interpreters and
@@ -19,7 +19,7 @@ cites the learner's own words, and the server checks that each quote really appe
 | **Verifiable feedback** | Scores on 4-point behavioural anchors, each with exact quotes from the learner. Quotes are checked on the server; unverifiable quotes are labelled. |
 | **Pharma framework** | MSL scientific exchange is scored on accuracy, evidence interpretation, fair balance and off-label handling, with a compliance review against approved (fictional) sources. |
 | **Two AI providers** | Anthropic Claude or OpenAI, chosen with one environment variable. With no key, a scripted demo mode keeps the whole product usable. |
-| **Privacy by design** | No accounts and no server database. Sessions are stored in the learner's browser only and can be exported or deleted. |
+| **Privacy by design** | No accounts and no server database yet. Sessions are stored in the learner's browser only and can be exported or deleted. This is a pilot prototype, not an institution-ready multi-tenant service. |
 
 ## Two product lines
 
@@ -27,7 +27,7 @@ cites the learner's own words, and the server checks that each quote really appe
   healthcare students. Each module has learning objectives; each **learning task** scopes a case to one objective,
   with its own instructions and only the rubric dimensions that objective requires. The same patient (for example
   Mrs Wong, type 2 diabetes) is used for an opening consultation, explaining options, and shared decision-making.
-  After feedback, learners write a short **reflection**. **Educators** open a learner's session file at `/educator`,
+  After feedback, learners write a short **reflection**. The patient education module includes discharge-plan explanation and follow-up planning. **Educators** open a learner's session file at `/educator`,
   confirm or change each AI score, comment, and return a reviewed file the learner imports on `/progress`.
 - **ContextComm Pharma**: MSL scientific exchange with approved sources and a compliance review.
 
@@ -39,6 +39,7 @@ cites the learner's own words, and the server checks that each quote really appe
 | Shared decision-making: intensifying diabetes treatment | Shared decision-making | Three-talk model, ICE, teach-back |
 | Breaking bad news to a family member | Serious news | SPIKES, NURSE |
 | MSL scientific exchange with a sceptical cardiologist | Pharma & life sciences | Fair balance, IFPMA / HKAPI / ABPI principles |
+| Explaining a discharge plan | Patient education and continuity of care | Teach-back, plain language, shared planning |
 
 Each scenario is a typed blueprint in `src/lib/scenarios/` with roles, dials, phases, hidden information, safety
 boundaries and a rubric. To add one, copy an existing file, edit it, and add it to `SCENARIOS` in
