@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { SCENARIOS, getScenario, normaliseDials, characterLang, isPresent } from "../src/lib/scenarios";
+import { MODULES, TASKS, getTask, applyTask } from "../src/lib/curriculum";
 import { buildTurnPrompt, buildAssessPrompt, formatTranscript } from "../src/lib/prompts";
 import { locateQuote, finaliseAssessment, sanitiseTurnResult, norm } from "../src/lib/evidence";
 import { mockTurn, mockAssess } from "../src/lib/llm/mock";
@@ -42,7 +43,7 @@ describe("scenario blueprints", () => {
   });
 });
 
-describe("prompts", () => {
+describe("clinical education curriculum", () => {\n  it("maps the discharge education module to valid, task-scoped cases", () => {\n    const module = MODULES.find((m) => m.id === "education")!;\n    expect(module.status).toBe("available");\n    expect(module.tasks).toEqual(["discharge-explain", "discharge-followup"]);\n    for (const id of module.tasks) {\n      const task = getTask(id)!;\n      const scenario = getScenario(task.scenarioId)!;\n      const scoped = applyTask(scenario, task.id);\n      expect(scoped.rubric.map((r) => r.id)).toEqual(task.focus);\n      expect(task.focus.every((id) => scenario.rubric.some((r) => r.id === id))).toBe(true);\n    }\n  });\n  it("keeps learning tasks linked to existing scenarios", () => {\n    for (const task of TASKS) expect(getScenario(task.scenarioId)).toBeDefined();\n  });\n});\n\ndescribe("prompts", () => {
   const s = getScenario("interpreter-af")!;
   const d = normaliseDials(s, {});
   it("number only real transcript lines", () => {
