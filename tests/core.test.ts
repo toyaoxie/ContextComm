@@ -43,12 +43,31 @@ describe("scenario blueprints", () => {
   });
 });
 
-describe("clinical education curriculum", () => {\n  it("maps the discharge education module to valid, task-scoped cases", () => {\n    const module = MODULES.find((m) => m.id === "education")!;\n    expect(module.status).toBe("available");\n    expect(module.tasks).toEqual(["discharge-explain", "discharge-followup"]);\n    for (const id of module.tasks) {\n      const task = getTask(id)!;\n      const scenario = getScenario(task.scenarioId)!;\n      const scoped = applyTask(scenario, task.id);\n      expect(scoped.rubric.map((r) => r.id)).toEqual(task.focus);\n      expect(task.focus.every((id) => scenario.rubric.some((r) => r.id === id))).toBe(true);\n    }\n  });\n  it("keeps learning tasks linked to existing scenarios", () => {\n    for (const task of TASKS) expect(getScenario(task.scenarioId)).toBeDefined();\n  });\n});\n\ndescribe("prompts", () => {
+describe("clinical education curriculum", () => {
+  it("maps the discharge education module to valid, task-scoped cases", () => {
+    const module = MODULES.find((m) => m.id === "education")!;
+    expect(module.status).toBe("available");
+    expect(module.tasks).toEqual(["discharge-explain", "discharge-followup"]);
+    for (const id of module.tasks) {
+      const task = getTask(id)!;
+      const scenario = getScenario(task.scenarioId)!;
+      const scoped = applyTask(scenario, task.id);
+      expect(scoped.rubric.map((r) => r.id)).toEqual(task.focus);
+      expect(task.focus.every((id) => scenario.rubric.some((r) => r.id === id))).toBe(true);
+    }
+  });
+  it("keeps learning tasks linked to existing scenarios", () => {
+    for (const task of TASKS) expect(getScenario(task.scenarioId)).toBeDefined();
+  });
+});
+
+describe("prompts", () => {
   const s = getScenario("interpreter-af")!;
   const d = normaliseDials(s, {});
   it("number only real transcript lines", () => {
     const t = formatTranscript(s, log);
-    expect(t.split("\n")[0]).toMatch(/^L1 \[brief\] LEARNER:/);
+    expect(t.split("
+")[0]).toMatch(/^L1 \[brief\] LEARNER:/);
     expect(t).not.toContain("Corridor");
   });
   it("exclude absent characters", () => {
