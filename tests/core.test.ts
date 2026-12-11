@@ -129,6 +129,16 @@ describe("demo mode", () => {
       expect(AssessmentSchema.safeParse(a).success).toBe(true);
     }
   });
+  it("supports the discharge education patient and optional family member in demo mode", () => {
+    const s = getScenario("discharge-education")!;
+    const d = normaliseDials(s, {});
+    const log: Turn[] = [{ who: "learner", text: "What support would you like from your daughter?", phase: "main" }];
+    const r = mockTurn(s, d, "main", log);
+    expect(r.turns.some((t) => t.who === "patient")).toBe(true);
+    expect(r.turns.some((t) => t.who === "daughter")).toBe(true);
+    const alone = mockTurn(s, { ...d, daughter: "no" }, "main", log);
+    expect(alone.turns.some((t) => t.who === "daughter")).toBe(false);
+  });
   it("reveals hidden information only when asked", () => {
     const s = getScenario("interpreter-af")!;
     const d = normaliseDials(s, {});
