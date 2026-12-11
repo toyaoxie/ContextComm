@@ -28,11 +28,11 @@ Ship a small, trustworthy, repeatable product that a faculty or Medical Affairs 
 
 - [ ] Introduce learning objectives as first-class, versioned objects.
 - [ ] Map existing scenarios to objectives, learner level and teaching stage.
-- [ ] Convert `sdm-insulin` into a structured lesson: briefing, task, simulation, feedback, reflection and repeat.
-- [ ] Add a consultation foundations case: opening, agenda setting, patient perspective and information gathering.
-- [ ] Add a patient education case: explaining a treatment plan, checking understanding and safety-netting.
-- [ ] Add post-simulation reflection questions.
-- [ ] Add repeat practice with a changed patient context and preserve attempt comparisons.
+- [x] Convert `sdm-insulin` into task-scoped lessons: briefing, task, simulation, feedback, reflection and repeat.
+- [ ] Add a dedicated consultation foundations case: opening, agenda setting, patient perspective and information gathering.
+- [x] Add a patient education case: explaining a discharge plan, checking understanding and safe information boundaries.
+- [x] Add post-simulation reflection questions.
+- [x] Add repeat practice with a changed patient context and preserve attempt comparisons.
 - [ ] Add educator-configurable formative rubrics and human review.
 - [ ] Keep AI results advisory until validity is established.
 
