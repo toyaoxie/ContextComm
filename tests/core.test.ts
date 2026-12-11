@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { SCENARIOS, getScenario, normaliseDials, characterLang, isPresent } from "../src/lib/scenarios";
+import { MODULES, TASKS, getTask, applyTask } from "../src/lib/curriculum";
 import { buildTurnPrompt, buildAssessPrompt, formatTranscript } from "../src/lib/prompts";
 import { locateQuote, finaliseAssessment, sanitiseTurnResult, norm } from "../src/lib/evidence";
 import { mockTurn, mockAssess } from "../src/lib/llm/mock";
@@ -39,6 +40,24 @@ describe("scenario blueprints", () => {
     expect("junk" in d).toBe(false);
     expect(characterLang(s, "patient", d)).toBe("cmn");
     expect(isPresent(s, "daughter", { ...d, daughter: "no" })).toBe(false);
+  });
+});
+
+describe("clinical education curriculum", () => {
+  it("maps the discharge education module to valid, task-scoped cases", () => {
+    const educationModule = MODULES.find((m) => m.id === "education")!;
+    expect(educationModule.status).toBe("available");
+    expect(educationModule.tasks).toEqual(["discharge-explain", "discharge-followup"]);
+    for (const id of educationModule.tasks) {
+      const task = getTask(id)!;
+      const scenario = getScenario(task.scenarioId)!;
+      const scoped = applyTask(scenario, task.id);
+      expect(scoped.rubric.map((r) => r.id)).toEqual(task.focus);
+      expect(task.focus.every((id) => scenario.rubric.some((r) => r.id === id))).toBe(true);
+    }
+  });
+  it("keeps learning tasks linked to existing scenarios", () => {
+    for (const task of TASKS) expect(getScenario(task.scenarioId)).toBeDefined();
   });
 });
 
@@ -108,6 +127,16 @@ describe("demo mode", () => {
       const a = finaliseAssessment(s, l, mockAssess(s, l, "en"));
       expect(AssessmentSchema.safeParse(a).success).toBe(true);
     }
+  });
+  it("supports the discharge education patient and optional family member in demo mode", () => {
+    const s = getScenario("discharge-education")!;
+    const d = normaliseDials(s, {});
+    const log: Turn[] = [{ who: "learner", text: "What support would you like from your daughter?", phase: "main" }];
+    const r = mockTurn(s, d, "main", log);
+    expect(r.turns.some((t) => t.who === "patient")).toBe(true);
+    expect(r.turns.some((t) => t.who === "daughter")).toBe(true);
+    const alone = mockTurn(s, { ...d, daughter: "no" }, "main", log);
+    expect(alone.turns.some((t) => t.who === "daughter")).toBe(false);
   });
   it("reveals hidden information only when asked", () => {
     const s = getScenario("interpreter-af")!;

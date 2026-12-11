@@ -35,6 +35,34 @@ export interface Module {
 
 export const TASKS: LearningTask[] = [
   {
+    id: "discharge-explain",
+    scenarioId: "discharge-education",
+    title: "Explaining the discharge plan",
+    objective: "Explain the supplied discharge plan in plain language and check understanding without inventing clinical details.",
+    instructions: [
+      "Ask what Mr Lewis already understands about going home.",
+      "Explain the written plan in short, plain-language sections.",
+      "Invite questions and use teach-back to check the main instructions.",
+      "If information is missing or unclear, explain how you would verify it with the responsible team.",
+    ],
+    focus: ["plain", "concerns", "teach", "safety"],
+    minutes: 7,
+  },
+  {
+    id: "discharge-followup",
+    scenarioId: "discharge-education",
+    title: "Planning support after discharge",
+    objective: "Identify practical barriers and agree realistic follow-up and support while respecting the patient’s autonomy.",
+    instructions: [
+      "Explore what may make the plan difficult to follow at home.",
+      "Ask what support Mr Lewis wants and what is realistically available.",
+      "Summarise the follow-up steps using only the details in the supplied letter.",
+      "Check that he knows where to verify information he is unsure about.",
+    ],
+    focus: ["adherence", "family", "summary", "safety"],
+    minutes: 7,
+  },
+  {
     id: "dm-opening",
     scenarioId: "sdm-insulin",
     title: "Opening the consultation",
@@ -192,10 +220,10 @@ export const MODULES: Module[] = [
     n: "06",
     title: "Patient education and continuity of care",
     zh: "患者教育与连续照护",
-    objectives: ["Medication counselling", "Discharge instructions", "Self-management support", "Safety-netting and follow-up"],
+    objectives: ["Explain a written discharge plan in plain language", "Use teach-back to confirm understanding", "Identify practical barriers and support needs", "Summarise follow-up and safe information boundaries"],
     frameworks: ["Teach-back", "Safety-netting"],
-    tasks: [],
-    status: "planned",
+    tasks: ["discharge-explain", "discharge-followup"],
+    status: "available",
   },
 ];
 
