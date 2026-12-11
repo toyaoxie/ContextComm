@@ -20,8 +20,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <Link href="/" className="brand"><i aria-hidden />ContextComm AI</Link>
             <nav aria-label="Main">
+              <Link href="/curriculum">Curriculum</Link>
               <Link href="/scenarios">Scenarios</Link>
               <Link href="/progress">My progress</Link>
+              <Link href="/educator">Educator</Link>
               <Link href="/research">Research</Link>
             </nav>
           </div>

@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { SCENARIOS, getScenario } from "@/lib/scenarios";
 import { LANG_LABEL } from "@/lib/types";
 import { StartPanel } from "@/components/StartPanel";
+import { moduleOf, tasksFor } from "@/lib/curriculum";
+import Link from "next/link";
+import { Suspense } from "react";
 
 export function generateStaticParams() {
   return SCENARIOS.map((s) => ({ id: s.id }));
@@ -29,7 +32,24 @@ export default async function Briefing({ params }: { params: Promise<{ id: strin
           <p>{s.learnerRole}</p>
           <p className="muted">{s.setting}</p>
 
-          <h2 style={{ marginTop: 24 }}>Your task</h2>
+          {tasksFor(s.id).length ? (
+            <>
+              <h2 style={{ marginTop: 24 }}>Learning tasks with this case</h2>
+              <p className="small muted">The same case can be practised for different learning objectives. Each task is assessed only on its own dimensions.</p>
+              <div className="grid">
+                {tasksFor(s.id).map((t) => (
+                  <Link className="card" key={t.id} href={`/scenarios/${s.id}?task=${t.id}`}>
+                    <span className="tag">Module {moduleOf(t.id)?.n} · {moduleOf(t.id)?.title}</span>
+                    <h3>{t.title}</h3>
+                    <p className="small muted" style={{ margin: 0 }}>{t.objective}</p>
+                    <p className="small" style={{ margin: "auto 0 0" }}>Assessed on: {t.focus.map((f) => s.rubric.find((r) => r.id === f)?.label).join(", ")} · about {t.minutes} min</p>
+                  </Link>
+                ))}
+              </div>
+            </>
+          ) : null}
+
+          <h2 style={{ marginTop: 24 }}>Your task (full scenario)</h2>
           <ul>{s.task.map((t) => <li key={t}>{t}</li>)}</ul>
 
           <h2 style={{ marginTop: 24 }}>Who you will talk to</h2>
@@ -72,7 +92,9 @@ export default async function Briefing({ params }: { params: Promise<{ id: strin
           </div>
           <p className="small muted" style={{ marginTop: 10 }}>Frameworks: {s.frameworks.join(" · ")}</p>
         </div>
-        <StartPanel scenario={s} />
+        <Suspense fallback={<aside className="card">Loading…</aside>}>
+          <StartPanel scenario={s} />
+        </Suspense>
       </div>
     </main>
   );

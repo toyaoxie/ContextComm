@@ -55,9 +55,9 @@ export const badNews: Scenario = {
     },
   ],
   hiddenInfo: [
-    "Last year, after a friend's long ICU stay, his father told him he never wanted to be 'kept alive on machines'. Reveal only if asked what his father would want or what matters to him.",
-    "His sister lives in Vancouver and will want to be involved; in their family big decisions are made together. Reveal if asked who else should be involved.",
-    "He feels guilty for not visiting yesterday. Reveal if the doctor responds empathically to his distress.",
+    { id: "wishes", label: "Father said he never wanted to be kept alive on machines", fact: "Last year, after a friend's long ICU stay, his father told him he never wanted to be 'kept alive on machines'.", reveal: "Reveal only if asked what his father would want or what matters to him." },
+    { id: "sister", label: "Sister abroad; the family decides together", fact: "His sister lives in Vancouver and will want to be involved; in their family big decisions are made together.", reveal: "Reveal if asked who else should be involved." },
+    { id: "guilt", label: "Guilt about not visiting yesterday", fact: "He feels guilty for not visiting yesterday.", reveal: "Reveal if the doctor responds empathically to his distress." },
   ],
   safety: [
     "Do not invent new test results or a precise time of death.",

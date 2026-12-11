@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getScenario, normaliseDials } from "@/lib/scenarios";
 import { Room } from "@/components/Room";
+import { applyTask, getTask } from "@/lib/curriculum";
 
 // Context dials arrive in the query string, so this page renders per request.
 export const dynamic = "force-dynamic";
@@ -18,9 +19,12 @@ export default async function SimulatePage({
   params: Promise<{ id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const s = getScenario((await params).id);
-  if (!s) notFound();
+  const base = getScenario((await params).id);
+  if (!base) notFound();
   const q = await searchParams;
+  const task = getTask(typeof q.task === "string" ? q.task : undefined);
+  const t = task?.scenarioId === base.id ? task : undefined;
+  const s = applyTask(base, t?.id);
   const dials = normaliseDials(s, q);
-  return <Room scenario={s} initialDials={dials} fresh={q.new === "1"} />;
+  return <Room key={`${s.id}:${t?.id ?? ""}`} scenario={s} task={t} initialDials={dials} fresh={q.new === "1"} />;
 }

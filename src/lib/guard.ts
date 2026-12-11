@@ -34,9 +34,17 @@ export function resetGuards() {
   day = { date: "", count: 0 };
 }
 
+/**
+ * Client IP for rate limiting. The left-most X-Forwarded-For entry is written by
+ * the client and can be forged, so we take the entry added by our own proxy:
+ * TRUSTED_PROXY_HOPS from the right (default 1, which fits Vercel and a single
+ * reverse proxy). With no proxy header at all, everyone shares one bucket.
+ */
 export function clientIp(req: Request): string {
-  const f = req.headers.get("x-forwarded-for");
-  return (f?.split(",")[0] || req.headers.get("x-real-ip") || "local").trim();
+  const hops = Math.max(1, Number(process.env.TRUSTED_PROXY_HOPS || 1));
+  const chain = (req.headers.get("x-forwarded-for") ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  if (chain.length) return chain[Math.max(0, chain.length - hops)];
+  return (req.headers.get("x-real-ip") || "local").trim();
 }
 
 export type GuardResult = { ok: true } | { ok: false; status: number; error: string };

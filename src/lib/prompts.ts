@@ -53,7 +53,7 @@ function castBlock(s: Scenario, dials: Dials, phaseId: string): string {
     .join("\n");
 }
 
-export function buildTurnPrompt(s: Scenario, dials: Dials, phaseId: string, log: Turn[]): Prompt {
+export function buildTurnPrompt(s: Scenario, dials: Dials, phaseId: string, log: Turn[], revealed: string[] = []): Prompt {
   const phase = s.phases.find((p) => p.id === phaseId) ?? s.phases[0];
   const system = `You run a professional communication simulation for ContextComm AI, a training platform for healthcare and life-sciences communication.
 You play ONLY the characters listed below. You never speak for the LEARNER and never coach them during the conversation.
@@ -61,7 +61,7 @@ You play ONLY the characters listed below. You never speak for the LEARNER and n
 Rules:
 - Stay in character. Be realistic, natural and concise: real people speak in short turns.
 - Use each character's own language. Chinese lines get an English "gloss" (a plain meaning, for observers); English lines get an empty gloss.
-- Hidden information is revealed only when the learner earns it, as described.
+- Hidden facts are disclosed only when their condition is met. Report the id of every hidden fact a character discloses in THIS reply in "revealed" (empty list if none). Facts already revealed may be referred to freely.
 - Do not break character, mention being an AI, or comment on the learner's performance.
 - If the learner says something unsafe, rude or nonsensical, react as the character realistically would.
 - If the learner writes in a language the character does not speak, the character shows confusion (or the interpreter interprets it, if there is one).
@@ -72,8 +72,9 @@ ${scenarioBlock(s, dials)}
 CHARACTERS IN THIS PHASE:
 ${castBlock(s, dials, phase.id)}
 
-HIDDEN INFORMATION:
-${s.hiddenInfo.map((x) => `- ${x}`).join("\n")}
+HIDDEN FACTS (id: fact | when to disclose):
+${s.hiddenInfo.map((h) => `- ${h.id}: ${h.fact} | ${h.reveal}`).join("\n")}
+Already revealed: ${revealed.length ? revealed.join(", ") : "none"}.
 
 PROGRESS TRACKING ("met"): list the ids of these objectives that the LEARNER has clearly achieved so far in the whole transcript (cumulative; leave out anything uncertain):
 ${s.rubric.map((r) => `- ${r.id}: ${r.look}`).join("\n")}

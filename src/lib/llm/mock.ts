@@ -111,7 +111,22 @@ export function mockMet(s: Scenario, log: Turn[]): string[] {
     .map((r) => r.id);
 }
 
-export function mockTurn(s: Scenario, dials: Dials, phaseId: string, log: Turn[]): TurnResult {
+/** Learner wording that makes a character disclose each hidden fact, in demo mode. */
+const REVEAL: Record<string, RegExp> = {
+  herbal: SIGNALS.herbal,
+  fear: SIGNALS.concerns,
+  routine: /routine|day to day|remember|practical|每日|每天/i,
+  lunch: SIGNALS.adherence,
+  mother: /mean to you|why do you feel|injection|insulin|为什么|點解/i,
+  shifts: /work|shift|routine|day look like|工作|返工/i,
+  wishes: SIGNALS.values,
+  sister: /who else|family|anyone else|家人/i,
+  guilt: SIGNALS.emotion,
+  renal: /patient|kidney|renal|creatinine/i,
+  gi: SIGNALS.balance,
+};
+
+export function mockTurn(s: Scenario, dials: Dials, phaseId: string, log: Turn[], already: string[] = []): TurnResult {
   const last = learnerLines(log).at(-1)?.text ?? "";
   const used = new Set(transcriptLines(log).map((t) => t.text));
   const phase = s.phases.find((p) => p.id === phaseId) ?? s.phases[0];
@@ -135,7 +150,8 @@ export function mockTurn(s: Scenario, dials: Dials, phaseId: string, log: Turn[]
     const lang = characterLang(s, who, dials);
     turns.push({ who, ...pick(SCRIPTS[s.id]?.[who] ?? [{ en: "I see." }], last, used, lang) });
   }
-  return { turns, met: mockMet(s, log), ended: /goodbye|bye\b|再見|再见/i.test(last) };
+  const revealed = phase.id === "main" ? s.hiddenInfo.filter((h) => !already.includes(h.id) && REVEAL[h.id]?.test(last)).map((h) => h.id) : [];
+  return { turns, met: mockMet(s, log), ended: /goodbye|bye\b|再見|再见/i.test(last), revealed };
 }
 
 export function mockAssess(s: Scenario, log: Turn[], feedbackLang: "en" | "zh"): Assessment {

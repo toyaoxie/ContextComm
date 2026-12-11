@@ -81,15 +81,19 @@ describe("evidence verification", () => {
     expect(a.scores.map((x) => x.id)).toEqual(s.rubric.map((r) => r.id));
     const teach = a.scores.find((x) => x.id === "teach")!;
     expect(teach.score).toBe(4);
-    expect(teach.evidence[0].verified).toBe(false);
+    expect(teach.evidence).toEqual([]);
+    expect(teach.unverified).toHaveLength(1);
+    expect(teach.supported).toBe(false);
+    expect(a.scores.find((x) => x.id === "brief")!.supported).toBe(true); // score 1 needs no quote
     expect(a.complianceFlags).toEqual([]);
   });
   it("drops turns from characters who are not present", () => {
     const s = getScenario("interpreter-af")!;
     const d = normaliseDials(s, { daughter: "no" });
-    const r = sanitiseTurnResult(s, d, "main", { turns: [{ who: "daughter", text: "hi", gloss: "" }, { who: "patient", text: "早晨", gloss: "Morning" }], met: ["direct", "bogus"], ended: false });
+    const r = sanitiseTurnResult(s, d, "main", { turns: [{ who: "daughter", text: "hi", gloss: "" }, { who: "patient", text: "早晨", gloss: "Morning" }], met: ["direct", "bogus"], ended: false, revealed: ["herbal", "invented"] });
     expect(r.turns.map((t) => t.who)).toEqual(["patient"]);
     expect(r.met).toEqual(["direct"]);
+    expect(r.revealed).toEqual(["herbal"]);
   });
 });
 

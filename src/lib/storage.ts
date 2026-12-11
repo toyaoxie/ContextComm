@@ -1,11 +1,35 @@
 "use client";
-import type { Assessment, Turn } from "./types";
+import type { Assessment, SessionState, Turn } from "./types";
 
 /** Everything is kept in this browser only; nothing is stored on the server. */
+
+export interface Reflection {
+  well: string;
+  differently: string;
+  phrase: string;
+}
+
+/** An educator's review of one session, added in the Educator workspace. */
+export interface Review {
+  reviewer: string;
+  reviewedAt: number;
+  /** Confirmed or changed score per rubric dimension. */
+  scores: Record<string, number>;
+  notes: Record<string, string>;
+  overall: string;
+}
 
 export interface SavedSession {
   id: string;
   scenarioId: string;
+  /** Learning task the session was scoped to, if any. */
+  taskId?: string;
+  /** Signed transcript state from the server. */
+  state?: SessionState;
+  revealedCount?: number;
+  factCount?: number;
+  reflection?: Reflection;
+  review?: Review;
   dials: Record<string, string>;
   startedAt: number;
   endedAt?: number;
@@ -48,6 +72,15 @@ export function addHistory(s: SavedSession) {
   h.push(s);
   write(KEY_HISTORY, h.slice(-200));
 }
+export function updateHistory(id: string, patch: Partial<SavedSession>) {
+  const h = loadHistory();
+  const i = h.findIndex((x) => x.id === id);
+  if (i < 0) return false;
+  h[i] = { ...h[i], ...patch };
+  write(KEY_HISTORY, h);
+  return true;
+}
+
 export function clearHistory() {
   try { localStorage.removeItem(KEY_HISTORY); } catch { /* ignore */ }
 }

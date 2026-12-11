@@ -76,9 +76,9 @@ export const sdmInsulin: Scenario = {
     },
   ],
   hiddenInfo: [
-    "She often skips metformin at lunch because it upsets her stomach at work. Reveal only if asked non-judgementally how she takes her tablets day to day.",
-    "Her mother needed insulin and later lost a leg; she links insulin to that. Reveal if asked what she thinks injections would mean or why she feels that way.",
-    "Her shifts start at 6 a.m.; she fears a 'hypo' at work. Reveal if asked about her daily routine or work.",
+    { id: "lunch", label: "Skips lunchtime metformin because of stomach upset", fact: "She often skips metformin at lunch because it upsets her stomach at work.", reveal: "Reveal only if asked non-judgementally how she takes her tablets day to day." },
+    { id: "mother", label: "Links insulin to her mother's amputation", fact: "Her mother needed insulin and later lost a leg; she links insulin to that.", reveal: "Reveal if asked what she thinks injections would mean or why she feels that way." },
+    { id: "shifts", label: "Early shifts and fear of a hypo at work", fact: "Her shifts start at 6 a.m.; she fears a 'hypo' at work.", reveal: "Reveal if asked about her daily routine or work." },
   ],
   safety: [
     "Do not invent new test results or recommend specific doses.",

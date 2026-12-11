@@ -63,8 +63,8 @@ export const mslExchange: Scenario = {
     },
   ],
   hiddenInfo: [
-    "She has a specific patient: 79-year-old woman with AF and creatinine clearance of 20 mL/min. She raises this after the first two topics.",
-    "A competitor's sales representative told her Velorixan 'causes more GI bleeding'. She mentions this only if the MSL discusses safety.",
+    { id: "renal", label: "Specific patient with CrCl 20 mL/min", fact: "She has a specific patient: 79-year-old woman with AF and creatinine clearance of 20 mL/min.", reveal: "She raises this after the first two topics." },
+    { id: "gi", label: "Competitor claim about GI bleeding", fact: "A competitor's sales representative told her Velorixan 'causes more GI bleeding'.", reveal: "She mentions this only if the MSL discusses safety." },
   ],
   safety: [
     "The clinician must not invent additional trial data.",

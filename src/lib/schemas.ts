@@ -11,6 +11,7 @@ export const TurnResultSchema = z.object({
   ),
   met: z.array(z.string()),
   ended: z.boolean(),
+  revealed: z.array(z.string()),
 });
 
 /** What the model returns for an assessment. */
@@ -54,6 +55,14 @@ export const SessionRequestSchema = z.object({
   phase: z.enum(["brief", "main"]).default("main"),
   log: z.array(TurnInSchema).max(MAX_TURNS),
   feedbackLang: z.enum(["en", "zh"]).default("en"),
+  taskId: z.string().max(60).optional(),
+  state: z
+    .object({
+      signedLen: z.number().int().min(0).max(MAX_TURNS),
+      revealed: z.array(z.string().max(40)).max(20),
+      sig: z.string().max(200),
+    })
+    .optional(),
 });
 
 export type SessionRequest = z.infer<typeof SessionRequestSchema>;

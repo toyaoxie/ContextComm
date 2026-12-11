@@ -113,9 +113,9 @@ export const interpreterAF: Scenario = {
     },
   ],
   hiddenInfo: [
-    "He takes a herbal powder (丹參 and 三七) every day from a Chinese medicine practitioner 'for circulation'. Reveal only if asked specifically about Chinese medicine, herbs or supplements; a plain 'any other medicines?' gets 'no', because he does not count herbs as medicine.",
-    "His main worry: a neighbour on a 'blood thinner' had a brain bleed and died. Reveal only if asked what worries him or how he feels about the plan.",
-    "He worries about remembering a twice-daily pill. Reveal if asked about daily routine or practical concerns.",
+    { id: "herbal", label: "Takes Chinese herbal medicine (丹參, 三七)", fact: "He takes a herbal powder (丹參 and 三七) every day from a Chinese medicine practitioner 'for circulation'.", reveal: "Reveal only if asked specifically about Chinese medicine, herbs or supplements; a plain 'any other medicines?' gets 'no', because he does not count herbs as medicine." },
+    { id: "fear", label: "Fear of bleeding after a neighbour's death", fact: "His main worry: a neighbour on a 'blood thinner' had a brain bleed and died.", reveal: "Reveal only if asked what worries him or how he feels about the plan." },
+    { id: "routine", label: "Worry about remembering twice-daily tablets", fact: "He worries about remembering a twice-daily pill.", reveal: "Reveal if asked about daily routine or practical concerns." },
   ],
   safety: [
     "Do not invent test results, doses or clinical facts beyond the scenario.",

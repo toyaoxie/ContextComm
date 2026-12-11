@@ -33,8 +33,8 @@ export default function Home() {
               linked to evidence from your own conversation.
             </p>
             <div className="row" style={{ marginTop: 22 }}>
-              <Link className="btn pri" href="/scenarios/interpreter-af">Try the interpreter scenario</Link>
-              <Link className="btn" href="/scenarios">Browse all scenarios</Link>
+              <Link className="btn pri" href="/curriculum">Explore the curriculum</Link>
+              <Link className="btn" href="/scenarios/interpreter-af">Try the interpreter scenario</Link>
             </div>
           </div>
           <div className="shot" aria-label="Example of a simulated three-party consultation">
@@ -52,6 +52,32 @@ export default function Home() {
               <div className="g">My neighbour took a blood thinner and died of a brain bleed…</div>
             </div>
             <p className="small muted" style={{ margin: "10px 0 0" }}>Example exchange from a fictional scenario.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <h2>Two product lines, one engine</h2>
+          <p className="muted">Shared simulation, assessment and context engines; different learning goals, rubrics and workflows.</p>
+          <div className="grid" style={{ marginTop: 16 }}>
+            <Link className="card" href="/curriculum">
+              <span className="tag healthcare">Clinical Education</span>
+              <h3>Clinical communication curriculum</h3>
+              <p className="small muted" style={{ margin: 0 }}>
+                Six modules for medical, nursing, pharmacy and international healthcare students: consultation skills,
+                explaining treatment, shared decision-making, difficult conversations, multilingual consultations.
+                Learning tasks, reflection and educator review.
+              </p>
+            </Link>
+            <Link className="card" href="/scenarios/msl-exchange">
+              <span className="tag pharma">Pharma &amp; life sciences</span>
+              <h3>Scientific exchange and compliance</h3>
+              <p className="small muted" style={{ margin: 0 }}>
+                MSL training with AI healthcare professionals, approved-source data, and a compliance review of
+                accuracy, fair balance and off-label handling.
+              </p>
+            </Link>
           </div>
         </div>
       </section>
@@ -104,7 +130,10 @@ export default function Home() {
                 <li>Four scenarios with behavioural rubrics</li>
                 <li>Multi-party simulation with AI interpreter</li>
                 <li>Context dials and Cantonese, Putonghua, English</li>
-                <li>Evidence-linked feedback with quote verification</li>
+                <li>Evidence-linked feedback: only quotes verified in the transcript count</li>
+                <li>Server-signed transcripts and server-tracked hidden information</li>
+                <li>Clinical curriculum with learning tasks and reflection</li>
+                <li>Educator review of AI scores (file-based)</li>
                 <li>Compliance review for MSL exchange</li>
                 <li>Voice input and read-aloud in supporting browsers</li>
                 <li>Local progress tracking</li>
@@ -113,8 +142,9 @@ export default function Home() {
             <div className="card status-col">
               <h3><span className="dot" style={{ background: "var(--warn)" }} />In development</h3>
               <ul className="small">
-                <li>Educator scenario builder</li>
-                <li>Institution accounts and cohort analytics</li>
+                <li>Server-side sessions, accounts and cohort analytics</li>
+                <li>Educator course builder and assignments</li>
+                <li>Module 06: patient education and continuity of care</li>
                 <li>Expert calibration of rubric scores</li>
               </ul>
             </div>

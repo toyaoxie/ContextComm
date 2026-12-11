@@ -78,6 +78,17 @@ export interface Phase {
   opener?: { who: string; text: string; gloss?: string }[];
 }
 
+/** A fact the learner can uncover; the server tracks which ones were revealed. */
+export interface HiddenFact {
+  id: string;
+  /** Short label shown in the debrief. */
+  label: string;
+  /** The fact itself, for the model. */
+  fact: string;
+  /** When the character discloses it. */
+  reveal: string;
+}
+
 export interface SourceDoc {
   title: string;
   text: string;
@@ -99,7 +110,7 @@ export interface Scenario {
   characters: Character[];
   dials: Dial[];
   phases: Phase[];
-  hiddenInfo: string[];
+  hiddenInfo: HiddenFact[];
   safety: string[];
   rubric: RubricDimension[];
   /** Languages the learner may use; the first is the default. */
@@ -118,10 +129,21 @@ export interface Turn {
   phase: "brief" | "main";
 }
 
+export interface Evidence {
+  line: number;
+  quote: string;
+  verified?: boolean;
+}
+
 export interface ScoreItem {
   id: string;
   score: number;
-  evidence: { line: number; quote: string; verified?: boolean }[];
+  /** Quotes found in the learner's own lines. */
+  evidence: Evidence[];
+  /** Quotes the model gave that are not in the transcript; never used as evidence. */
+  unverified?: Evidence[];
+  /** A score of 1 needs no quote; scores 2 to 4 need at least one verified quote. */
+  supported?: boolean;
   comment: string;
   tryInstead: string;
 }
@@ -140,10 +162,26 @@ export interface Assessment {
   scores: ScoreItem[];
   next: string;
   complianceFlags: ComplianceFlag[];
+  /** Hidden facts uncovered during the conversation (server-tracked). */
+  revealed?: string[];
+  /** "verified": the transcript carries a valid server signature. "unsigned": signing is not configured. */
+  integrity?: "verified" | "unsigned";
+  /** Learning task the assessment was scoped to, if any. */
+  taskId?: string;
+}
+
+/** Signed session state returned by /api/turn and sent back with the next request. */
+export interface SessionState {
+  /** Number of log entries covered by the signature. */
+  signedLen: number;
+  revealed: string[];
+  sig: string;
 }
 
 export interface TurnResult {
   turns: { who: string; text: string; gloss: string }[];
   met: string[];
   ended: boolean;
+  /** Hidden fact ids disclosed in this reply. */
+  revealed: string[];
 }

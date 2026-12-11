@@ -1,9 +1,10 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import type { Assessment, Lang, Scenario, Turn, TurnResult } from "@/lib/types";
+import type { Assessment, Lang, Scenario, SessionState, Turn, TurnResult } from "@/lib/types";
 import { LANG_BCP47, LANG_LABEL } from "@/lib/types";
-import { addHistory, clearCurrent, loadAccessCode, loadCurrent, newId, saveAccessCode, saveCurrent, type SavedSession } from "@/lib/storage";
+import { addHistory, clearCurrent, loadAccessCode, loadCurrent, newId, saveAccessCode, saveCurrent, updateHistory, type Reflection, type SavedSession } from "@/lib/storage";
+import type { LearningTask } from "@/lib/curriculum";
 import { canSpeak, speak, useDictation } from "@/lib/speech";
 import { Feedback } from "./Feedback";
 
@@ -17,6 +18,8 @@ const ERRORS: Record<string, string> = {
   refusal: "The AI declined to continue this turn. Try rephrasing.",
   truncated: "The reply was cut off. Please try again.",
   too_short: "Say at least two things before asking for feedback.",
+  tampered: "This transcript no longer matches what the server signed, so it cannot continue. Please start a new attempt.",
+  unknown_task: "This learning task does not exist.",
 };
 
 function initialLog(s: Scenario, phaseIdx: number): Turn[] {
@@ -25,7 +28,10 @@ function initialLog(s: Scenario, phaseIdx: number): Turn[] {
   return [note, ...(p.opener ?? []).map((o) => ({ ...o, phase: p.id }))];
 }
 
-export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario; initialDials: Record<string, string>; fresh: boolean }) {
+type TurnResponse = TurnResult & { state: SessionState | null; revealedCount: number; factCount: number };
+
+export function Room({ scenario: s, task, initialDials, fresh }: { scenario: Scenario; task?: LearningTask; initialDials: Record<string, string>; fresh: boolean }) {
+  const taskId = task?.id;
   const [sess, setSess] = useState<SavedSession | null>(null);
   const [busy, setBusy] = useState<"" | "turn" | "assess">("");
   const [hint, setHint] = useState<{ text: string; err?: boolean }>({ text: "Press Enter to send, Shift + Enter for a new line." });
@@ -50,10 +56,10 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
   // Load or create the session.
   useEffect(() => {
     const cur = loadCurrent(s.id);
-    if (!fresh && cur && !cur.endedAt) {
+    if (!fresh && cur && !cur.endedAt && cur.taskId === taskId) {
       setSess(cur);
     } else {
-      const created: SavedSession = { id: newId(), scenarioId: s.id, dials: initialDials, startedAt: Date.now(), phase: s.phases[0].id, log: initialLog(s, 0), met: [], mainStartedAt: s.phases[0].id === "main" ? Date.now() : undefined };
+      const created: SavedSession = { id: newId(), scenarioId: s.id, taskId, dials: initialDials, startedAt: Date.now(), phase: s.phases[0].id, log: initialLog(s, 0), met: [], mainStartedAt: s.phases[0].id === "main" ? Date.now() : undefined };
       setSess(created);
       saveCurrent(created);
     }
@@ -119,9 +125,9 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
     setBusy("turn");
     setHint({ text: "Waiting for a reply…" });
     try {
-      const r = await post<TurnResult>("/api/turn", { scenarioId: s.id, dials: sess.dials, phase: phase.id, log: withMine.log });
+      const r = await post<TurnResponse>("/api/turn", { scenarioId: s.id, taskId, dials: sess.dials, phase: phase.id, log: withMine.log, state: sess.state });
       const added: Turn[] = r.turns.map((t) => ({ who: t.who, text: t.text, gloss: t.gloss || undefined, phase: phase.id }));
-      const next = { ...withMine, log: [...withMine.log, ...added], met: Array.from(new Set([...withMine.met, ...r.met])) };
+      const next: SavedSession = { ...withMine, log: [...withMine.log, ...added], met: Array.from(new Set([...withMine.met, ...r.met])), state: r.state ?? undefined, revealedCount: r.revealedCount, factCount: r.factCount };
       update(next);
       setHint({ text: r.ended ? "The conversation seems to have closed. Choose “End and get feedback” when you are ready." : "Your turn." });
       if (autoRead && added.length) {
@@ -160,7 +166,7 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
     setBusy("assess");
     setHint({ text: "Assessing your conversation against the rubric…" });
     try {
-      const a = await post<Assessment>("/api/assess", { scenarioId: s.id, dials: sess.dials, phase: phase.id, log: sess.log, feedbackLang: fbLang });
+      const a = await post<Assessment>("/api/assess", { scenarioId: s.id, taskId, dials: sess.dials, phase: phase.id, log: sess.log, feedbackLang: fbLang, state: sess.state });
       const done = { ...sess, assessment: a, endedAt: Date.now() };
       update(done);
       addHistory(done);
@@ -175,7 +181,7 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
 
   function restart() {
     clearCurrent(s.id);
-    const created: SavedSession = { id: newId(), scenarioId: s.id, dials: sess?.dials ?? initialDials, startedAt: Date.now(), phase: s.phases[0].id, log: initialLog(s, 0), met: [], mainStartedAt: s.phases[0].id === "main" ? Date.now() : undefined };
+    const created: SavedSession = { id: newId(), scenarioId: s.id, taskId, dials: sess?.dials ?? initialDials, startedAt: Date.now(), phase: s.phases[0].id, log: initialLog(s, 0), met: [], mainStartedAt: s.phases[0].id === "main" ? Date.now() : undefined };
     update(created);
     setDraft("");
     setHint({ text: "New attempt started." });
@@ -205,6 +211,12 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
     <main>
       <div className="room">
         <aside className="brief" aria-label="Briefing">
+          {task ? (
+            <>
+              <h2>Learning task</h2>
+              <p><b>{task.title}</b><br /><span className="small muted">{task.objective}</span></p>
+            </>
+          ) : null}
           <h2>Your role</h2>
           <p>{s.learnerRole}</p>
           <h2>Task</h2>
@@ -215,7 +227,7 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
               <li key={d.id}><span className="muted">{d.label}:</span> {d.options.find((o) => o.value === dials[d.id])?.label}</li>
             ))}
           </ul>
-          <Link className="small" href={`/scenarios/${s.id}`}>Change context or read the full briefing</Link>
+          <Link className="small" href={`/scenarios/${s.id}${taskId ? `?task=${taskId}` : ""}`}>Change context or read the full briefing</Link>
           {s.sources?.length ? (
             <>
               <h2>Approved sources</h2>
@@ -310,7 +322,15 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
           <div className="clock" style={{ color: secs > target * 60 ? "var(--bad)" : undefined }}>
             {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")} <small>/ {target}:00</small>
           </div>
-          <h2>Objectives</h2>
+          {s.hiddenInfo.length ? (
+            <>
+              <h2>Information uncovered</h2>
+              <p className="small" style={{ margin: "0 0 12px" }}>
+                <b style={{ fontSize: 20 }}>{sess.revealedCount ?? 0} / {sess.factCount ?? s.hiddenInfo.length}</b> things the {s.domain === "pharma" ? "clinician" : "patient or family"} would only share if you asked or responded well
+              </p>
+            </>
+          ) : null}
+          <h2>{task ? "Task objectives" : "Objectives"}</h2>
           <ul className="obj">
             {s.rubric.map((r) => (
               <li key={r.id} className={sess.met.includes(r.id) ? "on" : ""}><div>{r.label}<br /><span className="small">{r.zh}</span></div></li>
@@ -335,7 +355,20 @@ export function Room({ scenario: s, initialDials, fresh }: { scenario: Scenario;
       </div>
 
       <div ref={fbRef}>
-        {sess.assessment ? <Feedback scenario={s} assessment={sess.assessment} log={sess.log} onAgain={restart} /> : null}
+        {sess.assessment ? (
+          <Feedback
+            scenario={s}
+            assessment={sess.assessment}
+            log={sess.log}
+            onAgain={restart}
+            reflection={sess.reflection}
+            onReflect={(r: Reflection) => {
+              const next = { ...sess, reflection: r };
+              setSess(next);
+              updateHistory(sess.id, { reflection: r });
+            }}
+          />
+        ) : null}
       </div>
     </main>
   );

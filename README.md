@@ -21,6 +21,16 @@ cites the learner's own words, and the server checks that each quote really appe
 | **Two AI providers** | Anthropic Claude or OpenAI, chosen with one environment variable. With no key, a scripted demo mode keeps the whole product usable. |
 | **Privacy by design** | No accounts and no server database. Sessions are stored in the learner's browser only and can be exported or deleted. |
 
+## Two product lines
+
+- **ContextComm Clinical Education** (`/curriculum`): six modules for medical, nursing, pharmacy and international
+  healthcare students. Each module has learning objectives; each **learning task** scopes a case to one objective,
+  with its own instructions and only the rubric dimensions that objective requires. The same patient (for example
+  Mrs Wong, type 2 diabetes) is used for an opening consultation, explaining options, and shared decision-making.
+  After feedback, learners write a short **reflection**. **Educators** open a learner's session file at `/educator`,
+  confirm or change each AI score, comment, and return a reviewed file the learner imports on `/progress`.
+- **ContextComm Pharma**: MSL scientific exchange with approved sources and a compliance review.
+
 ## Scenarios
 
 | Scenario | Pathway | Frameworks |
@@ -52,6 +62,14 @@ Feedback report, progress (localStorage)     GET  /api/health  → provider and 
                               score clamping, rubric ordering
 ```
 
+- **Signed transcripts.** After each turn the server signs the transcript and the server-tracked state with
+  HMAC-SHA256 (`SESSION_SECRET`). The next request is accepted only if the signed part is unchanged and anything
+  after it is the learner's own lines, system notices or the scenario's scripted openers. Edited or invented
+  character lines, edited hidden-fact state, dials or task are rejected (HTTP 409). No database is needed.
+- **Hidden facts are state, not just prompt text.** Each scenario lists facts the learner can uncover; the model
+  reports which one it disclosed, the server keeps the signed list, and the debrief shows what was and was not found.
+- **Evidence rules.** Only quotes found in the learner's own lines count. Other quotes are discarded and counted; a
+  score above 1 without a verified quote is marked unsupported and left out of totals.
 - **Simulation and assessment are separate calls.** Characters never grade; the assessor only sees the saved transcript.
 - **Structured output.** Both providers return JSON validated against zod schemas (`src/lib/schemas.ts`).
 - **Claude:** `claude-opus-5-5` by default, low effort for conversation turns, high effort for assessment, prompt caching
@@ -79,7 +97,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 ### Vercel (simplest)
 
 1. Import this repository at vercel.com/new.
-2. Under **Environment Variables** add `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY`), and preferably `DEMO_ACCESS_CODE`.
+2. Under **Environment Variables** add `ANTHROPIC_API_KEY` (or `OPENAI_API_KEY`), a random `SESSION_SECRET` (for example from `openssl rand -hex 32`), and preferably `DEMO_ACCESS_CODE`.
 3. Deploy. Check `https://<your-app>/api/health`: it should report your provider, not `mock`.
 
 The assessment call can take up to about a minute, so a plan that allows function durations of 60–120 seconds is
@@ -103,12 +121,18 @@ docker run -p 3000:3000 -e ANTHROPIC_API_KEY=... -e DEMO_ACCESS_CODE=... context
 | `DEMO_ACCESS_CODE` | visitors must enter this code before AI calls | none |
 | `RATE_TURNS_PER_10MIN` / `RATE_ASSESS_PER_10MIN` | per-IP limits | 40 / 6 |
 | `DAILY_AI_CALL_LIMIT` | global daily cap on AI calls | 1000 |
+| `SESSION_SECRET` | signs transcripts; set a random value of 16+ characters | none (unsigned) |
+| `TRUSTED_PROXY_HOPS` | proxies that add an X-Forwarded-For entry, for rate limiting by IP | 1 |
 
 Rate limits are kept in memory per server instance. They are a safeguard for a demo, not a billing control; also set a
 spending limit with your AI provider.
 
 ## Limitations
 
+- **No server-side storage yet.** Sessions live in the learner's browser; integrity is protected by signatures,
+  but there are no accounts, cohorts or central records. Educator review works by exchanging files. A database,
+  authentication and shared rate limiting (for example Postgres and Redis) are the next infrastructure step.
+- The full transcript is sent with every turn, so cost grows with conversation length (capped at 120 lines).
 - AI scores are not yet calibrated against trained expert raters; use them for practice, not formal assessment.
 - Speech recognition quality varies by browser and accent, which may disadvantage some speakers.
 - The demo mode uses keyword rules and only shows the interface; it is not an assessment.
@@ -124,6 +148,7 @@ fairness across languages and accents, and AI compliance review in pharmaceutica
 ### 中文说明
 
 - **本地运行：** `npm install`，复制 `.env.example` 为 `.env.local` 并填入 API Key（不填则为演示模式），`npm run dev`。
-- **部署：** 推荐 Vercel，在环境变量里填 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`，公开演示时建议设置 `DEMO_ACCESS_CODE`，并在 AI 服务商处设置消费上限。
+- **课程与教师端：** `/curriculum` 是临床沟通课程（6 个模块、学习任务、反思）；`/educator` 供教师打开学生导出的记录、确认或修改 AI 评分并导回。
+- **部署：** 推荐 Vercel，并设置随机的 `SESSION_SECRET` 以启用对话签名，在环境变量里填 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`，公开演示时建议设置 `DEMO_ACCESS_CODE`，并在 AI 服务商处设置消费上限。
 - **切换模型：** 设置 `LLM_PROVIDER=anthropic` 或 `openai`。
 - **新增场景：** 在 `src/lib/scenarios/` 复制一个蓝图文件修改，并加入 `index.ts` 的 `SCENARIOS`。
