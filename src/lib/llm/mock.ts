@@ -35,6 +35,8 @@ const SIGNALS: Record<string, RegExp> = {
   culture: /sister|family|together|家人/i,
   summary: /to summarise|so to recap|next step|plan is|let me check|follow.?up/i,
   safety: /check with|confirm with|discharge letter|medication list|not guess|not sure|responsible team/i,
+  support: /reading|small print|written|papers|difficult to follow/i,
+  memory: /remember|appointment|forget|calendar|date/i,
   listening: /what would be useful|what would you like|which aspect|most helpful/i,
   accuracy: /0\.94|0\.71|1\.21|1\.29|1\.52|2\.14/i,
   interpretation: /non-inferior|confidence interval|superiority/i,
@@ -76,7 +78,8 @@ const SCRIPTS: Record<string, Record<string, Script>> = {
   "discharge-education": {
     patient: [
       { when: SIGNALS.concerns, en: "I am worried I will get something wrong when I am home. There is a lot to remember." },
-      { when: SIGNALS.adherence, en: "I sometimes forget appointments, especially if I only have the date written on a piece of paper." },
+      { when: SIGNALS.support, en: "The print is quite small, and I find several pages difficult to follow. I feel embarrassed asking people to read them for me." },
+      { when: SIGNALS.memory, en: "I sometimes forget appointments, especially if I only have the date written on a piece of paper." },
       { when: SIGNALS.teach, en: "So I should follow the medication list they gave me, check the appointment on this letter, and call the ward number on the letter if I am unsure. Is that right?" },
       { when: SIGNALS.plain, en: "Could you go through that one step at a time? I do not want to make a mistake." },
       { en: "I am glad to be going home, but I am not sure I will remember all of this." },
