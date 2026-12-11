@@ -165,6 +165,9 @@ export function mockTurn(s: Scenario, dials: Dials, phaseId: string, log: Turn[]
     const who = phase.cast[0];
     const lang = characterLang(s, who, dials);
     turns.push({ who, ...pick(SCRIPTS[s.id]?.[who] ?? [{ en: "I see." }], last, used, lang) });
+    if (s.id === "discharge-education" && isPresent(s, "daughter", dials) && /daughter|helen|family|support|help/i.test(last)) {
+      turns.push({ who: "daughter", ...pick(SCRIPTS[s.id].daughter, last, used, "en") });
+    }
   }
   const revealed = phase.id === "main" ? s.hiddenInfo.filter((h) => !already.includes(h.id) && REVEAL[h.id]?.test(last)).map((h) => h.id) : [];
   return { turns, met: mockMet(s, log), ended: /goodbye|bye\b|再見|再见/i.test(last), revealed };
