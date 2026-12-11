@@ -66,8 +66,7 @@ describe("prompts", () => {
   const d = normaliseDials(s, {});
   it("number only real transcript lines", () => {
     const t = formatTranscript(s, log);
-    expect(t.split("
-")[0]).toMatch(/^L1 \[brief\] LEARNER:/);
+    expect(t.split("\n")[0]).toMatch(/^L1 \[brief\] LEARNER:/);
     expect(t).not.toContain("Corridor");
   });
   it("exclude absent characters", () => {
