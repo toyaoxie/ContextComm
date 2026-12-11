@@ -122,6 +122,20 @@ Provide healthcare learners with repeatable, context-sensitive practice in clini
 - Explore the patient's values and wishes.
 - Explain next steps without transferring clinical responsibility to the family.
 
+### Unit 4 — Discharge education and follow-up planning
+
+**Learner role:** nurse completing a discharge conversation.  
+**Patient:** Mr Lewis, 72, preparing to go home with a written discharge plan; his daughter may be present.  
+**Learning objectives:**
+- Explain the supplied written plan in manageable, plain-language sections.
+- Explore reading, memory and practical support needs without judgement.
+- Use teach-back to check the patient's understanding.
+- Include family support only with the patient's agreement and within realistic limits.
+- Avoid inventing medication instructions, warning symptoms, dates or contact details; identify how to verify missing information.
+
+**Tasks:** explaining the discharge plan; planning support after discharge.  
+**Safety boundary:** this is a communication exercise. The learner must use only the fictional plan supplied in the case and refer unclear clinical information to the responsible team.
+
 ## 7. Assessment design
 
 Each lesson should map observable behaviours to versioned rubric criteria.
