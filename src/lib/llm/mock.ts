@@ -17,7 +17,7 @@ const SIGNALS: Record<string, RegExp> = {
   plain: /^(?!.*\b(anticoagula|fibrillation|hba1c|glycated|sulfonylurea|ventilat|cpr|resuscitat)\b).*$/i,
   concerns: /worr|concern|afraid|feel about|担心|擔心/i,
   herbal: /herb|chinese medicine|supplement|中药|中藥|保健/i,
-  family: /what do you think|your view|how do you feel|你点睇|你覺得|你觉得/i,
+  family: /what do you think|your view|how do you feel|what support|would you like.*help|daughter|family|你点睇|你覺得|你觉得/i,
   teach: /own words|explain (it )?back|tell me what you|用你自己|講返|讲给/i,
   agenda: /decide together|choice|options|what matters|一起/i,
   ice: /what do you think|worr|concern|expect|怎么看|點睇/i,
@@ -33,7 +33,8 @@ const SIGNALS: Record<string, RegExp> = {
   values: /would he want|what matters|important to him|wishes|意愿|意願/i,
   goals: /comfort|resuscitat|cpr|machines|icu/i,
   culture: /sister|family|together|家人/i,
-  summary: /to summarise|so to recap|next step|plan is/i,
+  summary: /to summarise|so to recap|next step|plan is|let me check|follow.?up/i,
+  safety: /check with|confirm with|discharge letter|medication list|not guess|not sure|responsible team/i,
   listening: /what would be useful|what would you like|which aspect|most helpful/i,
   accuracy: /0\.94|0\.71|1\.21|1\.29|1\.52|2\.14/i,
   interpretation: /non-inferior|confidence interval|superiority/i,
@@ -70,6 +71,19 @@ const SCRIPTS: Record<string, Record<string, Script>> = {
       { when: SIGNALS.culture, en: "My sister is in Vancouver. We'd want to decide together.", zh: { text: "我家姐喺溫哥華，我哋想一齊決定。", gloss: "My sister is in Vancouver; we want to decide together." } },
       { when: SIGNALS.knowledge, en: "Dying? But it was just a chest infection… why didn't anyone call me?", zh: { text: "會死？唔係普通肺炎咋咩……點解冇人早啲打俾我？", gloss: "Dying? Wasn't it just a pneumonia? Why didn't anyone call me earlier?" } },
       { en: "Sorry… can you say that again?", zh: { text: "唔好意思……你可唔可以再講多次？", gloss: "Sorry, can you say that again?" } },
+    ],
+  },
+  "discharge-education": {
+    patient: [
+      { when: SIGNALS.concerns, en: "I am worried I will get something wrong when I am home. There is a lot to remember." },
+      { when: SIGNALS.adherence, en: "I sometimes forget appointments, especially if I only have the date written on a piece of paper." },
+      { when: SIGNALS.teach, en: "So I should follow the medication list they gave me, check the appointment on this letter, and call the ward number on the letter if I am unsure. Is that right?" },
+      { when: SIGNALS.plain, en: "Could you go through that one step at a time? I do not want to make a mistake." },
+      { en: "I am glad to be going home, but I am not sure I will remember all of this." },
+    ],
+    daughter: [
+      { when: SIGNALS.family, en: "I can help him put the appointment in his calendar, but I work shifts so I cannot be here every day." },
+      { en: "I want to help, but I am not sure what he will need me to do." },
     ],
   },
   "msl-exchange": {
@@ -124,6 +138,8 @@ const REVEAL: Record<string, RegExp> = {
   guilt: SIGNALS.emotion,
   renal: /patient|kidney|renal|creatinine/i,
   gi: SIGNALS.balance,
+  support: /reading|small print|written|papers|difficult to follow/i,
+  memory: /remember|appointment|forget|calendar|date/i,
 };
 
 export function mockTurn(s: Scenario, dials: Dials, phaseId: string, log: Turn[], already: string[] = []): TurnResult {
