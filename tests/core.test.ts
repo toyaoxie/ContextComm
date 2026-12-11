@@ -45,10 +45,10 @@ describe("scenario blueprints", () => {
 
 describe("clinical education curriculum", () => {
   it("maps the discharge education module to valid, task-scoped cases", () => {
-    const module = MODULES.find((m) => m.id === "education")!;
-    expect(module.status).toBe("available");
-    expect(module.tasks).toEqual(["discharge-explain", "discharge-followup"]);
-    for (const id of module.tasks) {
+    const educationModule = MODULES.find((m) => m.id === "education")!;
+    expect(educationModule.status).toBe("available");
+    expect(educationModule.tasks).toEqual(["discharge-explain", "discharge-followup"]);
+    for (const id of educationModule.tasks) {
       const task = getTask(id)!;
       const scenario = getScenario(task.scenarioId)!;
       const scoped = applyTask(scenario, task.id);
