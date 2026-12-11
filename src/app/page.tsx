@@ -2,7 +2,22 @@ import Link from "next/link";
 import { SCENARIOS } from "@/lib/scenarios";
 import { ScenarioCard } from "@/components/ScenarioCard";
 
-const DIFFERENT = [
+
+const PRODUCTS = [
+  {
+    href: "/scenarios",
+    title: "Clinical Education",
+    description: "Help medical, nursing and pharmacy learners practise consultations, shared decisions, patient education and difficult conversations with evidence-linked formative feedback.",
+    cta: "Explore clinical cases",
+  },
+  {
+    href: "/scenarios",
+    title: "Pharma & Life Sciences",
+    description: "Support MSL scientific exchange practice, evidence interpretation, fair balance and compliant handling of unsolicited questions.",
+    cta: "Explore pharma scenarios",
+  },
+];
+\nconst DIFFERENT = [
   {
     t: "Interpreter-mediated consultations",
     d: "Train with a professional AI interpreter who interprets faithfully, in the first person, and stops you when you talk too long. Brief the interpreter first, as in real practice.",
@@ -84,7 +99,7 @@ export default function Home() {
 
       <section className="band">
         <div className="wrap">
-          <h2>What is different about ContextComm</h2>
+          <h2>Two focused products, one shared platform</h2>\n          <div className="grid" style={{ marginTop: 16 }}>\n            {PRODUCTS.map((p) => (\n              <div className="card" key={p.title}>\n                <h3>{p.title}</h3>\n                <p className="small muted">{p.description}</p>\n                <Link className="small" href={p.href}>{p.cta} →</Link>\n              </div>\n            ))}\n          </div>\n          <h2 style={{ marginTop: 32 }}>What is different about ContextComm</h2>
           <div className="grid" style={{ marginTop: 16 }}>
             {DIFFERENT.map((x) => (
               <div className="card" key={x.t}>
@@ -99,7 +114,7 @@ export default function Home() {
       <section className="band">
         <div className="wrap">
           <h2>Scenario library</h2>
-          <p className="muted">Four flagship scenarios across healthcare and life sciences. Each runs in several contexts.</p>
+          <p className="muted">Clinical Education and Pharma scenarios share the same simulation and evidence-linked assessment core, while retaining domain-specific learning objectives and rubrics.</p>
           <div className="grid" style={{ marginTop: 16 }}>
             {SCENARIOS.map((s) => <ScenarioCard key={s.id} s={s} />)}
           </div>
@@ -136,7 +151,7 @@ export default function Home() {
                 <li>Educator review of AI scores (file-based)</li>
                 <li>Compliance review for MSL exchange</li>
                 <li>Voice input and read-aloud in supporting browsers</li>
-                <li>Local progress tracking</li>
+                <li>Local progress tracking</li>\n                <li>Clinical Education and Pharma product pathways</li>
               </ul>
             </div>
             <div className="card status-col">
