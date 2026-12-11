@@ -6,13 +6,13 @@ export const metadata: Metadata = { title: "Scenarios" };
 
 export default function ScenariosPage() {
   const groups = [
-    { id: "healthcare", title: "Healthcare communication", note: "Clinical conversations with patients, families and interpreters." },
-    { id: "pharma", title: "Pharma & life sciences", note: "Scientific exchange and compliant communication with healthcare professionals." },
+    { id: "healthcare", title: "Clinical Education", note: "Formative communication practice for medical, nursing, pharmacy and international healthcare learners. AI feedback supports learning and educator review; it is not a validated competency grade." },
+    { id: "pharma", title: "Pharma & Life Sciences", note: "MSL scientific exchange practice, evidence interpretation, fair balance and domain-specific compliance scenarios." },
   ] as const;
   return (
     <main className="band">
       <div className="wrap">
-        <h1>Scenario library</h1>
+        <h1>Choose a training pathway</h1>
         <p className="lead muted" style={{ marginTop: 12 }}>
           Each scenario is a structured blueprint: roles, context dials, hidden information, safety boundaries and a
           behavioural rubric.
