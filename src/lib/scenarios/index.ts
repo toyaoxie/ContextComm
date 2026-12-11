@@ -3,8 +3,9 @@ import { interpreterAF } from "./interpreter-af";
 import { sdmInsulin } from "./sdm-insulin";
 import { badNews } from "./bad-news";
 import { mslExchange } from "./msl-exchange";
+import { dischargeEducation } from "./discharge-education";
 
-export const SCENARIOS: Scenario[] = [interpreterAF, sdmInsulin, badNews, mslExchange];
+export const SCENARIOS: Scenario[] = [interpreterAF, sdmInsulin, badNews, mslExchange, dischargeEducation];
 
 export function getScenario(id: string): Scenario | undefined {
   return SCENARIOS.find((s) => s.id === id);
