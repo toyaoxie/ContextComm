@@ -222,8 +222,8 @@ export const MODULES: Module[] = [
     zh: "患者教育与连续照护",
     objectives: ["Explain a written discharge plan in plain language", "Use teach-back to confirm understanding", "Identify practical barriers and support needs", "Summarise follow-up and safe information boundaries"],
     frameworks: ["Teach-back", "Safety-netting"],
-    tasks: [],
-    status: "planned",
+    tasks: ["discharge-explain", "discharge-followup"],
+    status: "available",
   },
 ];
 
