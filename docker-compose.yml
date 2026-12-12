@@ -1,0 +1,23 @@
+# ContextComm AI with NeMo Guardrails.
+#   cp .env.example .env   # add your keys
+#   docker compose up --build
+# The app is on http://localhost:3000. The guardrails service is only reachable inside this network.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      GUARDRAILS_URL: http://guardrails:8000
+    depends_on:
+      guardrails:
+        condition: service_healthy
+
+  guardrails:
+    build: ./guardrails
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    expose:
+      - "8000"

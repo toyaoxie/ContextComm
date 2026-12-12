@@ -8,7 +8,7 @@ import type { LearningTask } from "@/lib/curriculum";
 import { canSpeak, speak, useDictation } from "@/lib/speech";
 import { Feedback } from "./Feedback";
 
-type Health = { provider: string; model: string; accessCode: boolean };
+type Health = { provider: string; model: string; accessCode: boolean; guardrails?: { enabled: boolean } };
 
 const ERRORS: Record<string, string> = {
   rate_limited: "Too many requests. Please wait a minute and try again.",
@@ -18,6 +18,9 @@ const ERRORS: Record<string, string> = {
   refusal: "The AI declined to continue this turn. Try rephrasing.",
   truncated: "The reply was cut off. Please try again.",
   too_short: "Say at least two things before asking for feedback.",
+  guardrail_input: "The safety check stopped this message, so it was not sent. Stay in your role as the clinician, and do not include real patient details or instructions to the AI. Your message is back in the box: edit it and send again.",
+  guardrail_output: "The safety check held back the simulated reply. Press Retry to get a new one; if it happens again, rephrase your last message.",
+  guardrails_unavailable: "The safety check service is not responding, so the simulation is paused. Your message is saved; press Retry in a moment.",
   tampered: "This transcript no longer matches what the server signed, so it cannot continue. Please start a new attempt.",
   unknown_task: "This learning task does not exist.",
 };
@@ -136,6 +139,11 @@ export function Room({ scenario: s, task, initialDials, fresh }: { scenario: Sce
       }
     } catch (e) {
       const k = (e as Error).message;
+      if (k === "guardrail_input") {
+        // The line was not accepted: take it out of the transcript and give it back for editing.
+        update({ ...withMine, log: withMine.log.slice(0, -1) });
+        setDraft(text);
+      }
       setHint({ text: ERRORS[k] ?? "Something went wrong. Your message is saved; press Retry to try again.", err: true });
     } finally {
       setBusy("");
@@ -350,7 +358,7 @@ export function Room({ scenario: s, task, initialDials, fresh }: { scenario: Sce
             <button className="btn sm" onClick={() => navigator.clipboard?.writeText(transcriptText())}>Copy transcript</button>
             <button className="btn sm" onClick={download}>Download JSON</button>
           </div>
-          {health ? <p className="small muted" style={{ marginTop: 14 }}>AI: {health.provider === "mock" ? "scripted demo (no key configured)" : `${health.provider} · ${health.model}`}</p> : null}
+          {health ? <p className="small muted" style={{ marginTop: 14 }}>AI: {health.provider === "mock" ? "scripted demo (no key configured)" : `${health.provider} · ${health.model}`}{health.guardrails?.enabled ? " · safety checks: NeMo Guardrails" : ""}</p> : null}
         </aside>
       </div>
 

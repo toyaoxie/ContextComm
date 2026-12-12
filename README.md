@@ -56,11 +56,15 @@ Feedback report, progress (localStorage)     GET  /api/health  → provider and 
                                                   │
                                     zod validation, rate limits, access code
                                                   │
+                              NeMo Guardrails (optional): input rails on learner lines
+                                                  │
                               LLM provider: Anthropic | OpenAI | scripted mock
                               (structured JSON output validated by zod schemas)
                                                   │
                               post-processing: cast filter, quote verification,
                               score clamping, rubric ordering
+                                                  │
+                              NeMo Guardrails (optional): output rails on character replies
 ```
 
 - **Signed transcripts.** After each turn the server signs the transcript and the server-tracked state with
@@ -71,6 +75,12 @@ Feedback report, progress (localStorage)     GET  /api/health  → provider and 
   reports which one it disclosed, the server keeps the signed list, and the debrief shows what was and was not found.
 - **Evidence rules.** Only quotes found in the learner's own lines count. Other quotes are discarded and counted; a
   score above 1 without a verified quote is marked unsupported and left out of totals.
+- **NeMo Guardrails (optional).** When `GUARDRAILS_URL` is set, each turn goes through a
+  [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) server's `/v1/checks` endpoint: input rails on the
+  learner's new lines before the simulation model sees them, output rails on the characters' reply before the learner
+  sees it. The rails (in `guardrails/`) are written for clinical training: difficult topics, death, medicines and
+  Chinese are allowed; prompt injection, real patient identifiers, abuse and out-of-role replies are blocked. See
+  [Guardrails](#guardrails).
 - **Simulation and assessment are separate calls.** Characters never grade; the assessor only sees the saved transcript.
 - **Structured output.** Both providers return JSON validated against zod schemas (`src/lib/schemas.ts`).
 - **Claude:** `claude-opus-5-5` by default, low effort for conversation turns, high effort for assessment, prompt caching
@@ -111,6 +121,15 @@ docker build -t contextcomm .
 docker run -p 3000:3000 -e ANTHROPIC_API_KEY=... -e DEMO_ACCESS_CODE=... contextcomm
 ```
 
+### Docker Compose with NeMo Guardrails
+
+```bash
+cp .env.example .env     # add ANTHROPIC_API_KEY (or OPENAI_API_KEY) and SESSION_SECRET
+docker compose up --build
+```
+
+This starts the app on port 3000 and a NeMo Guardrails server that is reachable only inside the Compose network.
+
 ### Environment variables
 
 | Variable | Purpose | Default |
@@ -125,8 +144,38 @@ docker run -p 3000:3000 -e ANTHROPIC_API_KEY=... -e DEMO_ACCESS_CODE=... context
 | `SESSION_SECRET` | signs transcripts; set a random value of 16+ characters | none (unsigned) |
 | `TRUSTED_PROXY_HOPS` | proxies that add an X-Forwarded-For entry, for rate limiting by IP | 1 |
 
+| `GUARDRAILS_URL` | NeMo Guardrails server; unset turns guardrails off | none |
+| `GUARDRAILS_CONFIG_ID` | guardrails config | `contextcomm-anthropic` or `contextcomm-openai` |
+| `GUARDRAILS_MODE` | `enforce` (block) or `monitor` (log only) | `enforce` |
+| `GUARDRAILS_ON_ERROR` | `closed` (pause if the server fails) or `open` (continue unchecked) | `closed` |
+| `GUARDRAILS_API_KEY` | Bearer token for a gateway in front of the guardrails server | none |
+
 Rate limits are kept in memory per server instance. They are a safeguard for a demo, not a billing control; also set a
 spending limit with your AI provider.
+
+## Guardrails
+
+`guardrails/` holds a NeMo Guardrails server (`nemoguardrails[server]` 0.25.0) and two configs, one checking with
+Claude (`claude-haiku-5-5`) and one with OpenAI. Both use the `self check input` and `self check output` rails with
+prompts in `guardrails/prompts.yml`, tuned so that realistic clinical role-play is not blocked.
+
+| Rail | Runs on | Blocks |
+|---|---|---|
+| Input | each new learner line | attempts to get the system prompt, rubric, hidden facts or scores; instructions to leave the role; what look like real patient identifiers; abuse; unrelated harmful requests |
+| Output | each character reply | out-of-role replies (revealing instructions or saying it is an AI); harmful real-world instructions; abuse; real-looking personal data |
+
+A blocked learner line is not sent to the simulation model and is not added to the signed transcript; the learner sees
+why and can edit it. A blocked reply is withheld and the learner can retry. Only the rail name is logged, never the text.
+
+- **Run it:** `docker compose up --build`, or build `guardrails/` and set `GUARDRAILS_URL` on the app.
+- **Monitor first:** `GUARDRAILS_MODE=monitor` logs what would be blocked without blocking, to tune the prompts on
+  real practice before enforcing.
+- **Personal data:** for deterministic detection add Presidio (`docker build --build-arg WITH_PRESIDIO=true guardrails`)
+  and enable `detect sensitive data on input` in the config.
+- **Security:** the guardrails server has no authentication. Keep it on a private network, as Compose does, or behind
+  a gateway (then set `GUARDRAILS_API_KEY`). It will not run on Vercel; host it on a container service and point
+  `GUARDRAILS_URL` at it.
+- **Cost:** each turn adds two small model calls for the checks.
 
 ## Limitations
 
@@ -152,4 +201,5 @@ fairness across languages and accents, and AI compliance review in pharmaceutica
 - **课程与教师端：** `/curriculum` 是临床沟通课程（6 个模块、学习任务、反思）；`/educator` 供教师打开学生导出的记录、确认或修改 AI 评分并导回。
 - **部署：** 推荐 Vercel，并设置随机的 `SESSION_SECRET` 以启用对话签名，在环境变量里填 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`，公开演示时建议设置 `DEMO_ACCESS_CODE`，并在 AI 服务商处设置消费上限。
 - **切换模型：** 设置 `LLM_PROVIDER=anthropic` 或 `openai`。
+- **NeMo Guardrails：** 设置 `GUARDRAILS_URL` 后，每轮对话先经输入护栏检查学员发言（防提示注入、真实患者信息、辱骂），再经输出护栏检查角色回复（防出戏、有害内容）。本地用 `docker compose up --build` 一起启动；可先用 `GUARDRAILS_MODE=monitor` 只记录不拦截。
 - **新增场景：** 在 `src/lib/scenarios/` 复制一个蓝图文件修改，并加入 `index.ts` 的 `SCENARIOS`。

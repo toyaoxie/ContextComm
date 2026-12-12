@@ -1,0 +1,23 @@
+# NeMo Guardrails config for ContextComm AI using OpenAI for the self-checks.
+# Needs OPENAI_API_KEY.
+models:
+  - type: main
+    engine: openai
+    model: gpt-5.5
+
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - self check output
+
+# Optional deterministic PII detection with Presidio. It needs a larger image:
+# build with --build-arg WITH_PRESIDIO=true and uncomment below.
+#   config:
+#     sensitive_data_detection:
+#       input:
+#         score_threshold: 0.6
+#         entities: [EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD]
+# and add "detect sensitive data on input" to rails.input.flows.
