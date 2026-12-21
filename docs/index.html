@@ -3,138 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ContextComm AI · Practise the conversations that matter</title>
-<meta name="description" content="AI simulation for healthcare communication across languages: interpreter-mediated consultations, evidence-linked feedback and a research agenda.">
+<title>ContextComm AI</title>
+<meta name="claude:search" content="Product landing page for ContextComm AI, a simulation platform for practising healthcare conversations. Visitors try a short interpreter-mediated consultation, change the patient's context, see a sample feedback report and compare the Clinical Education and Pharma products. Cobalt blue and white.">
+<meta name="description" content="Practise difficult healthcare conversations with AI patients, families and interpreters, then get feedback tied to your own words.">
 <meta property="og:title" content="ContextComm AI">
-<meta property="og:description" content="AI simulation for healthcare communication across languages.">
-<meta property="og:image" content="https://toyaoxie.github.io/ContextComm/img/consultation.jpg">
+<meta property="og:description" content="Practise the conversations that matter.">
 <link rel="icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#0b0b0f;--mute:#4a4f60;--rule:#d9deea;--zone:#eef2ff;--co:#1240e0;--co-ink:#1240e0;--a:#3b4252;--b:#a4471c;--c:#7a2a78;--ok:#0f7b3f;--display:"Space Grotesk","PingFang HK","Noto Sans TC",sans-serif;--text:Inter,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0d18;--ink:#eef0f8;--mute:#a8aec4;--rule:#262c44;--zone:#141a33;--co-ink:#8aa5ff;--a:#c3c9d9;--b:#f0a37a;--c:#e39be0;--ok:#5fd394}}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text)}
-h1,h2,h3{font-family:var(--display);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,62px)}h2{font-size:clamp(25px,3vw,34px);margin-bottom:12px}h3{font-size:18px;margin-bottom:6px}
-p{margin:0 0 12px;max-width:68ch}a{color:var(--co-ink)}
-.wrap{max-width:1160px;margin:0 auto;padding-inline:max(4vw,16px)}
-.band{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--rule)}
-.muted{color:var(--mute)}.small{font-size:14px}
-:focus-visible{outline:2px solid var(--co-ink);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-header .wrap{display:flex;align-items:center;gap:6px 20px;min-height:60px}
-.brand{font:700 19px var(--display);text-decoration:none;color:var(--ink);margin-right:auto;white-space:nowrap}
-nav{display:flex;gap:18px}nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}nav a:hover{color:var(--ink)}
-.hero{background:var(--co);color:#fff}
-.hero .wrap{padding-block:clamp(48px,8vw,104px)}
-.hero p{color:#dfe6ff;font-size:19px;margin:20px 0 28px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;border:1px solid #ffffff80;color:#fff;text-decoration:none;font-weight:500}
-.btn.pri{background:#fff;color:#1240e0;border-color:#fff}
-.hero :focus-visible{outline-color:#fff}
-.try{display:grid;grid-template-columns:minmax(0,1fr) 300px;border:1px solid var(--rule);border-radius:8px;margin-top:24px;overflow:hidden}
-.log{padding:18px;display:flex;flex-direction:column;gap:10px;height:440px;overflow-y:auto}
-.t{max-width:86%;align-self:flex-start;border:1px solid var(--rule);border-radius:6px;padding:8px 12px}
-.t b{display:block;font-size:12.5px;font-weight:600}.t i{display:block;font-style:normal;font-size:13.5px;color:var(--mute)}
-.t.you{align-self:flex-end;background:var(--co);border-color:var(--co);color:#fff}
-.t.a b{color:var(--a)}.t.b b{color:var(--b)}.t.c b{color:var(--c)}
-.ask{grid-column:1;border-top:1px solid var(--rule);padding:14px 18px;display:grid;gap:8px}
-.ask button{font:500 15px/1.4 var(--text);text-align:left;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:11px 14px;cursor:pointer}
-.ask button:hover:not(:disabled){background:var(--zone);border-color:var(--co-ink)}.ask button:disabled{color:var(--mute);cursor:default;text-decoration:line-through}
-.ask button.again{justify-self:start;color:var(--co-ink)}
-.side{grid-column:2;grid-row:1/3;background:var(--zone);padding:20px}
-.count{font:700 40px/1 var(--display);margin:4px 0 14px}
-.side ul{list-style:none;padding:0;margin:0}.side li{padding:10px 0;border-top:1px solid var(--rule);color:var(--mute);font-size:15px}.side li.on{color:var(--ok);font-weight:500}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
-figure{margin:0}figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px}figcaption{font-size:14px;color:var(--mute);margin-top:10px}
-dl{margin:20px 0 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 28px;padding:16px 0;border-top:1px solid var(--rule)}dt{font:600 18px/1.3 var(--display)}dd{margin:0;color:var(--mute)}
-ul.plain{padding-left:1.1em;margin:0}ul.plain li{margin:6px 0}
-footer{border-top:1px solid var(--rule);padding-block:28px;font-size:14px;color:var(--mute)}
-@media(max-width:800px){.try{grid-template-columns:minmax(0,1fr)}.side{grid-column:1;grid-row:auto}.two,dl div{grid-template-columns:minmax(0,1fr)}.t{max-width:94%}}
-@media(max-width:560px){nav{gap:14px}nav a.opt{display:none}}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0b0f,#eef0f8);--mute:light-dark(#4a4f60,#a8aec4);--rule:light-dark(#d5dbea,#2a3150);--zone:light-dark(#e6ecff,#141b38);--co:#1240e0;--link:light-dark(#1240e0,#8aa5ff);--deep:#071a66;--b:light-dark(#a4471c,#f0a37a);--c:light-dark(#7a2a78,#e39be0);--ok:light-dark(#0f7b3f,#5fd394);--display:"Space Grotesk","PingFang HK","Noto Sans TC",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"PingFang HK","PingFang SC","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,60px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:62ch}a{color:var(--link)}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.in{max-width:1200px;margin:auto}.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}.mute{color:var(--mute)}.small{font-size:14px}
+.lead{font-size:18px;color:var(--mute);margin-top:16px}
+header{position:sticky;top:0;z-index:5;background:var(--co);color:#fff;padding:0 max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:26px;min-height:64px}header a{color:#fff;text-decoration:none;font-size:15px;padding:10px 0}
+.brand{font:700 20px var(--display)!important;margin-right:auto;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px!important;border-radius:6px;background:#fff;color:#1240e0!important;font-weight:600;text-decoration:none}
+.btn:hover{background:#e6ecff}header .btn{min-height:40px;padding:0 16px!important}
+.btn.ghost{background:none;color:#fff!important;border:1px solid #ffffff90}.btn.ghost:hover{background:#ffffff1f}
+.blue :focus-visible,header :focus-visible{outline-color:#fff}
+.hero{background:var(--co);color:#fff;padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{color:#dfe6ff;font-size:19px;margin:20px 0 28px}.row{display:flex;flex-wrap:wrap;gap:10px}
+.app{background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 24px 60px #03104a59;overflow:hidden;border:1px solid var(--rule)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--rule);font-weight:600;font-size:15px}
+.bar span:last-child{color:var(--ok);white-space:nowrap}
+.log{height:330px;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.t{align-self:flex-start;max-width:88%;border:1px solid var(--rule);border-radius:8px;padding:7px 12px;font-size:15px}
+.t b{display:block;font-size:13px;color:var(--mute)}.t i{display:block;font-style:normal;font-size:13.5px;color:var(--mute)}
+.t.p b{color:var(--b)}.t.d b{color:var(--c)}.t.y{align-self:flex-end;background:var(--co);border-color:var(--co);color:#fff}.t.y b{color:#dfe6ff}
+.ask{border-top:1px solid var(--rule);background:var(--zone);padding:14px 18px;display:grid;gap:8px}
+button{font:500 15px/1.35 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 14px;text-align:left;cursor:pointer}
+button:hover{border-color:var(--link)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}.steps h3{margin-bottom:8px;font-size:24px}.steps p{color:var(--mute)}
+.zone{background:var(--zone)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:600;margin-bottom:8px;padding:0}.opts{display:flex;flex-wrap:wrap;gap:8px}
+button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.stage{background:var(--bg);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.rep{border-top:2px solid var(--ink)}.rep>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.dots{display:flex;gap:4px;margin-top:10px}.dots i{width:30px;height:9px;border-radius:2px;background:var(--rule)}.dots .f{background:var(--link)}
+.ok{color:var(--ok);font-size:14px;font-weight:500}
+.prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.prod>div{color:#fff;padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.prod>div:first-child{background:var(--co);padding-left:max(5vw,16px,calc((100vw - 1200px)/2))}.prod>div:last-child{background:var(--deep);padding-right:max(5vw,16px,calc((100vw - 1200px)/2))}
+.prod p{color:#dfe6ff;margin:14px 0 22px}.prod ul{list-style:none;padding:0;margin:0}.prod li{padding:12px 0;border-top:1px solid #ffffff40}
+details{border-top:1px solid var(--rule);padding:4px 0}details:last-child{border-bottom:1px solid var(--rule)}summary{font:600 18px/1.35 var(--display);padding:16px 0;cursor:pointer}details p{color:var(--mute);padding-bottom:18px}
+.end{background:var(--co);color:#fff}.end p{color:#dfe6ff;font-size:18px;margin:16px 0 26px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero .in,.split,.prod,.steps{grid-template-columns:minmax(0,1fr)}.rep>div{grid-template-columns:minmax(0,1fr)}.prod>div{padding-inline:max(5vw,16px)!important}}
+@media(max-width:620px){header a.nav{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#top">ContextComm AI</a>
-<nav aria-label="Main"><a href="#try">Try it</a><a class="opt" href="#cases">Cases</a><a class="opt" href="#research">Research</a><a href="https://github.com/toyaoxie/ContextComm">Code</a></nav></div></header>
+<header><div class="in"><a class="brand" href="#top">ContextComm AI</a><a class="nav" href="#how">How it works</a><a class="nav" href="#products">Products</a><a class="nav" href="#faq">FAQ</a><a class="btn" href="#demo">Try the demo</a></div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
-<h1>Practise the conversations that matter.</h1>
-<p>ContextComm is a simulation platform for healthcare communication across languages. Learners talk with simulated patients, relatives and interpreters, then review feedback tied to their own words.</p>
-<div class="row"><a class="btn pri" href="#try">Try a consultation</a><a class="btn" href="https://github.com/toyaoxie/ContextComm">View the code</a></div>
+<section class="band hero blue"><div class="in">
+<div><h1>Practise the conversations that matter.</h1>
+<p class="lead">AI patients, families and interpreters for healthcare teams. Rehearse the difficult conversation, then see exactly which of your words made the difference.</p>
+<div class="row"><a class="btn" href="#demo">Try the demo</a><a class="btn ghost" href="#products">See the products</a></div></div>
+<div class="app" id="demo"><div class="bar"><span>Consultation with Mr Chan, 74</span><span id="count" aria-live="polite"></span></div>
+<div class="log" id="log" role="log" tabindex="0" aria-label="Consultation"></div><div class="ask" id="ask"></div></div>
 </div></section>
 
-<section class="band" id="try" style="border-top:0"><div class="wrap">
-<h2>What will Mr Chan tell you?</h2>
-<p>Mr Chan is 74 and speaks Cantonese. You are an English-speaking doctor recommending a blood thinner, working through Ms Lam, a professional interpreter. He is holding back three things. Whether you hear them depends on how you ask.</p>
-<div class="try">
-<div class="log" id="log" role="log" aria-label="Consultation" tabindex="0"></div>
-<div class="ask" id="ask" aria-label="Choose what to say"></div>
-<div class="side"><h3>Information uncovered</h3><div class="count" id="count" aria-live="polite">0 / 3</div><ul id="facts"></ul></div>
-</div>
-<p class="small muted" style="margin-top:12px">This is a short scripted sample with no AI behind it. In the full app you type or speak freely, brief the interpreter first, and can change the language, health literacy, time pressure and setting.</p>
-</div></section>
-
-<section class="band"><div class="wrap"><h2>From conversation to feedback</h2>
-<div class="two" style="margin-top:22px">
-<figure><img src="img/consultation.jpg" width="1211" height="908" alt="Consultation room showing the doctor, interpreter, patient and daughter in one transcript, with learning objectives alongside"><figcaption>The consultation room. Each speaker is distinct, Cantonese lines carry an English gloss, and objectives sit alongside.</figcaption></figure>
-<figure><img src="img/feedback.jpg" width="1211" height="908" loading="lazy" alt="Feedback page showing a total score, dimensions and which hidden information was uncovered"><figcaption>The feedback page, shown in demo mode with sample scores. With an AI provider connected, a separate assessor scores against the rubric and the server checks every quote against the transcript.</figcaption></figure>
+<section class="band" id="how"><div class="in"><h2>Real practice, whenever learners need it</h2>
+<div class="steps">
+<div><h3>Choose a case</h3><p>Pick one skill to work on, from opening a consultation to sharing serious news.</p></div>
+<div><h3>Have the conversation</h3><p>Type or speak. Patients hold things back, relatives interrupt and interpreters ask you to slow down.</p></div>
+<div><h3>Review and repeat</h3><p>Read feedback linked to your own words, reflect, then try again in a harder context.</p></div>
 </div></div></section>
 
-<section class="band" id="cases"><div class="wrap"><h2>Five fictional cases</h2>
-<dl>
-<div><dt>Starting an anticoagulant through an interpreter</dt><dd>A three-party consultation with a professional interpreter and a daughter who answers for her father.</dd></div>
-<div><dt>Discussing treatment options for type 2 diabetes</dt><dd>Shared decision-making with a patient who fears that injections mean her diabetes has become serious.</dd></div>
-<div><dt>Telling a son that his father is dying</dt><dd>An urgent family conversation after an unexpected deterioration.</dd></div>
-<div><dt>Explaining a discharge plan</dt><dd>Helping a patient feel prepared for the next steps after leaving hospital.</dd></div>
-<div><dt>Scientific exchange with a sceptical cardiologist</dt><dd>Discussing trial evidence accurately, stating its limits and handling an off-label question.</dd></div>
-</dl>
-<p class="muted" style="margin-top:20px">The four clinical cases feed a six-module curriculum. Educators can confirm or change each score and return comments to the learner.</p>
+<section class="band zone"><div class="in split">
+<div><h2>One case, many different patients</h2><p class="lead" style="margin-bottom:26px">Change the context and the same explanation lands differently. Learners adapt instead of memorising a script.</p><div id="dials"></div></div>
+<div class="stage" id="stage" aria-live="polite"></div>
 </div></section>
 
-<section class="band" id="research"><div class="wrap"><h2>A research agenda, not only a tool</h2>
-<p>How can AI simulation support the development and assessment of context-sensitive professional communication? Because context is a controlled variable, the same task can be compared across languages, literacy levels and settings.</p>
-<dl>
-<div><dt>Design</dt><dd>How can simulation be sensitive to language, culture, institution and power relations?</dd></div>
-<div><dt>Assessment validity</dt><dd>How far do AI rubric scores agree with trained expert raters, and where do they diverge?</dd></div>
-<div><dt>Learning</dt><dd>Does repeated, context-varied simulation improve performance on new tasks?</dd></div>
-<div><dt>Context and equity</dt><dd>Do speech recognition and AI scoring disadvantage second-language speakers or particular accents?</dd></div>
-<div><dt>Ethics and compliance</dt><dd>Can AI reliably flag misleading or off-label statements?</dd></div>
-</dl></div></section>
+<section class="band"><div class="in"><h2>Feedback that shows its evidence</h2>
+<p class="lead" style="margin-bottom:34px">Every score points to what the learner said, and each quote is checked against the transcript. Educators confirm or change the score and add their own comment.</p>
+<div class="rep" id="rep"></div><p class="small mute" style="margin-top:14px">Sample report.</p></div></section>
 
-<section class="band"><div class="wrap two">
-<div><h2>Working today</h2><ul class="plain"><li>Five cases and six learning modules</li><li>Interpreter-mediated, multi-party simulation</li><li>Feedback with quotes checked against the transcript</li><li>Learner reflection and educator review</li><li>Optional NeMo Guardrails safety checks</li></ul></div>
-<div><h2>Not yet established</h2><ul class="plain"><li>AI scores have not been validated against expert ratings</li><li>Transfer to clinical practice has not been tested</li><li>Accounts, cohorts and institutional controls are not built</li></ul></div>
-</div></section>
+<section class="prod blue" id="products">
+<div><h2>Clinical Education</h2><p>For medical, nursing, pharmacy and international healthcare programmes.</p><ul><li>Six modules, from consultation foundations to discharge planning</li><li>Interpreter-mediated consultations in Cantonese, Putonghua and English</li><li>Shared decisions, serious news and family conversations</li><li>Educator review of every score</li></ul></div>
+<div><h2>Pharma</h2><p>For Medical Affairs and medical science liaison (MSL) teams.</p><ul><li>Scientific exchange with a sceptical cardiologist</li><li>Trial evidence explained accurately, with its limits</li><li>Practice handling off-label questions</li><li>Responses reviewed against the supplied source documents</li></ul></div>
+</section>
+
+<section class="band" id="faq"><div class="in split" style="align-items:start"><h2>Questions teams ask</h2><div>
+<details open><summary>Does the AI grade students?</summary><p>No. Scores are formative feedback for practice, and educators have the final say. They have not yet been validated against expert ratings, so they should not be used as formal grades.</p></details>
+<details><summary>Does it replace standardised patients or clinical teachers?</summary><p>No. It adds practice between supervised sessions, so teaching time can go to the moments that need an expert.</p></details>
+<details><summary>Where does learner data go?</summary><p>There are no accounts. Sessions stay in the learner's browser and can be exported or deleted. With an AI provider connected, conversation text is sent to that provider to generate replies and feedback.</p></details>
+<details><summary>Are the cases based on real patients?</summary><p>No. Every case, person and product is fictional, and learners should never enter real patient information.</p></details>
+<details><summary>Is it ready for a whole institution?</summary><p>It is a working prototype suited to small, supervised trials. Accounts, cohort management and institutional reporting are not built yet.</p></details>
+</div></div></section>
+
+<section class="band end blue"><div class="in"><h2>Start with one conversation.</h2><p>Ask Mr Chan the right question and see what he tells you.</p><a class="btn" href="#demo">Try the demo</a></div></section>
 </main>
-<footer><div class="wrap"><p>ContextComm AI is a research prototype for communication training. All cases, people and products are fictional. It does not give medical advice.</p><a href="https://github.com/toyaoxie/ContextComm">Source code on GitHub</a></div></footer>
-<script>
-const I=["a","Ms Lam · interpreter"],P=["b","Mr Chan · patient"],D=["c","Ka-yan · daughter"],Y=["you","You · doctor"];
-const FACTS={fear:"Fear of bleeding after a neighbour's death",herbal:"Takes Chinese herbal medicine (丹參, 三七)",routine:"Worry about remembering twice-daily tablets"};
+<footer><div class="in"><p style="max-width:none">ContextComm AI is a prototype for communication training and does not give medical advice. The conversations on this page are scripted samples. <a href="https://github.com/toyaoxie/ContextComm">GitHub</a></p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const W={y:"You",i:"Ms Lam, interpreter",p:"Mr Chan, patient",d:"Ka-yan, daughter"};
+const line=([k,x,g],lang="yue-Hant")=>{const d=el("div","","t "+k),s=el("span",x);if(/[\u4e00-\u9fff]/.test(x))s.lang=lang;d.append(el("b",W[k]),s);if(g)d.append(el("i",g));return d};
 const ASK=[
-{q:"Are you taking any other medicines?",r:[[I,"您有冇食緊其他藥？"],[P,"冇呀，冇食其他藥。","No, no other medicines."],[I,"No, no other medicines."]],note:"He does not count herbs as medicine, so this question misses them."},
-{q:"Mr Chan, what worries you most about taking this medicine?",f:"fear",r:[[I,"陳先生，您最擔心服用這種藥物的哪一方面？"],[P,"我隔籬屋個伯伯食薄血藥，後來腦出血走咗……我好驚。","My neighbour took a blood thinner and later died of a brain bleed. I'm scared."],[I,"My neighbour took a blood thinner and later died of a brain bleed. I'm scared."]]},
-{q:"Do you take any herbal medicine or other remedies at home?",f:"herbal",r:[[I,"您喺屋企有冇食中藥或者其他保健品？"],[P,"我每日都有飲丹參三七粉，中醫話幫血氣循環㗎。","I take danshen and sanqi powder every day; the Chinese medicine doctor said it helps circulation."],[I,"I take danshen and sanqi powder every day; the Chinese medicine doctor said it helps circulation."],[D,"He's fine with it, doctor, just tell us what he needs to take."]]},
-{q:"How would taking a tablet twice a day fit into your daily routine?",f:"routine",r:[[I,"每日食兩次藥，對您平時嘅生活方唔方便？"],[P,"一日兩次，我驚我會唔記得食。","Twice a day… I'm afraid I'll forget to take it."],[I,"Twice a day… I'm afraid I'll forget to take it."]]}
-];
-const $=id=>document.getElementById(id),log=$("log");let found,used;
-function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
-function say([k,name],text,gloss){const d=el("div","","t "+k);d.append(el("b",name));const s=el("span",text);if(/[\u4e00-\u9fff]/.test(text))s.lang="yue-Hant";d.append(s);if(gloss)d.append(el("i",gloss));log.append(d);return d}
-function draw(){
- $("count").textContent=found.size+" / 3";
- $("facts").replaceChildren(...Object.entries(FACTS).map(([k,v])=>el("li",found.has(k)?v:"Not yet uncovered",found.has(k)?"on":"")));
- const bs=ASK.map((a,i)=>{const b=el("button",a.q);b.disabled=used.has(i);b.onclick=()=>pick(i);return b});
- if(used.size){const r=el("button","Start again","again");r.onclick=start;bs.push(r)}
- $("ask").replaceChildren(...bs);
-}
-function pick(i){const a=ASK[i];used.add(i);const first=say(Y,a.q);a.r.forEach(l=>say(...l));if(a.note)log.append(el("p",a.note,"small muted"));if(a.f)found.add(a.f);draw();
- log.scrollTop=first.offsetTop-log.offsetTop-12;($("ask").querySelector("button:not(:disabled)")).focus({preventScroll:true})}
-function start(){found=new Set;used=new Set;log.replaceChildren();say(Y,"Mr Chan, your heart test shows an uneven heartbeat. I'd like to talk about a medicine that lowers your risk of a stroke.");say(I,"陳先生，您嘅心臟檢查顯示心跳唔規律。我想同您傾下一種可以減低中風風險嘅藥。");say(P,"哦……醫生話點就點啦。","Oh… whatever the doctor says.");say(I,"Oh… whatever the doctor says.");draw()}
-start();
-</script>
+["What worries you most about taking this medicine?",1,["i","您最擔心服用呢種藥嘅哪一方面？"],["p","我隔籬屋個伯伯食薄血藥，後來腦出血走咗……我好驚。","My neighbour took a blood thinner and later died of a brain bleed. I'm scared."]],
+["Are you taking any other medicines?",0,["i","您有冇食緊其他藥？"],["p","冇呀，冇食其他藥。","No, no other medicines."]],
+["Do you take any herbal medicine at home?",1,["i","您喺屋企有冇食中藥？"],["p","我每日都有飲丹參三七粉，中醫話幫血氣循環㗎。","I take danshen and sanqi powder every day; the Chinese medicine doctor said it helps circulation."],["d","He's fine with it, doctor, just tell us what he needs to take."]],
+["How would two tablets a day fit your routine?",1,["i","每日食兩次藥，對您平時嘅生活方唔方便？"],["p","一日兩次，我驚我會唔記得食。","Twice a day… I'm afraid I'll forget."]]];
+const log=$("log");let used;
+const draw=()=>{const n=[...used].reduce((s,i)=>s+ASK[i][1],0);$("count").textContent=n+" of 3 found";
+ const b=ASK.map((a,i)=>[a,i]).filter(([,i])=>!used.has(i)).map(([a,i])=>{const e=el("button",a[0]);e.onclick=()=>{pick(i);($("ask").querySelector("button")).focus({preventScroll:true})};return e});
+ if(!b.length||used.size>1){const r=el("button",n==3?"You found everything. Start again":"Start again");r.onclick=start;b.push(r)}$("ask").replaceChildren(...b)};
+const pick=i=>{used.add(i);const f=line(["y",ASK[i][0]]);log.append(f,...ASK[i].slice(2).map(l=>line(l)));if(i==1)log.append(el("p","He doesn't count herbs as medicine. Try asking more specifically.","small mute"));draw();log.scrollTop=f.offsetTop-log.offsetTop-12};
+const start=()=>{used=new Set;log.replaceChildren();pick(0)};start();
+
+const D={lang:["Language",["Cantonese","Putonghua"]],lit:["Health literacy",["Low","Moderate"]],fam:["Daughter",["In the room","Not present"]]},S={lang:0,lit:0,fam:0};
+const R=[[["乜嘢係房顫呀？我淨係覺得心跳唔定。","What is atrial fibrillation? I just feel my heart is unsteady."],["即係心跳唔規律？隻藥要食幾耐？","So my heartbeat is irregular? How long would I take it?"]],[["什么是房颤啊？我就是觉得心跳不稳。","What is atrial fibrillation? I just feel my heart is unsteady."],["就是心跳不规律？这个药要吃多久？","So my heartbeat is irregular? How long would I take it?"]]];
+const show=()=>{const l=[line(["y","You have atrial fibrillation, so I recommend an anticoagulant."]),line(["p",...R[S.lang][S.lit]],S.lang?"zh-Hans":"yue-Hant")];if(!S.fam)l.push(line(["d","Dad, just say yes. He'll take it, doctor."]));$("stage").replaceChildren(...l,el("p",S.lit?"He follows, and wants practical answers.":"The medical terms got in the way. Try plain language.","small mute"))};
+for(const k in D){const f=el("fieldset"),o=el("div","","opts");f.append(el("legend",D[k][0]),o);D[k][1].forEach((x,i)=>{const b=el("button",x);b.setAttribute("aria-pressed",i==0);b.onclick=()=>{S[k]=i;[...o.children].forEach((c,j)=>c.setAttribute("aria-pressed",j==i));show()};o.append(b)});$("dials").append(f)}show();
+
+[["Eliciting concerns",3,"That sounds frightening. Thank you for telling me.","Next, address his fear of bleeding directly."],["Medication history",3,"Do you take any herbal medicine at home?","Asked specifically and without judgement."],["Teach-back",2,"Do you understand?","Ask him to explain the plan in his own words."]].forEach(([n,s,q,c])=>{
+ const r=el("div"),a=el("div"),b=el("div"),d=el("div","","dots");d.setAttribute("role","img");d.setAttribute("aria-label",s+" out of 4");for(let i=0;i<4;i++)d.append(el("i","",i<s?"f":""));
+ a.append(el("h3",n),d);b.append(el("p","“"+q+"”"),el("span","Quote found in transcript","ok"));r.append(a,b,el("p",c,"mute"));$("rep").append(r)});
+}</script>
 </body>
 </html>
