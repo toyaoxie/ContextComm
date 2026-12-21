@@ -3,6 +3,8 @@
 **Context-sensitive simulation, assessment and training for professional communication in healthcare and life sciences.**
 面向医疗与生命科学的情境化沟通 AI 模拟训练平台。
 
+**[Showcase page · 展示页](https://toyaoxie.github.io/ContextComm/)**
+
 Learners practise difficult professional conversations with AI-simulated patients, family members, interpreters and
 healthcare professionals. A separate AI assessor then scores the transcript against a behavioural rubric. Every score
 cites the learner's own words, and the server checks that each quote really appears in the transcript.
